@@ -67,12 +67,6 @@ $routes->post('HaritaYonetimi/Kopyala', 'HaritaYonetimi::Kopyala');
 $routes->post('HaritaYonetimi/GeriAl', 'HaritaYonetimi::GeriAl');
 $routes->post('HaritaYonetimi/Yurunebilir', 'HaritaYonetimi::Yurunebilir');
 
-// Oyuncu sitesi artik zip paketinin kendisidir (htdocs/oyun); eski /portal adresi oraya yonlendirilir.
-// Eski Portal controller'i (app/Controllers/Portal.php) kullanimda degildir, yedek olarak duruyor.
-$routes->addRedirect('portal', 'oyun/');
-$routes->addRedirect('portal/market', 'oyun/shop');
-$routes->addRedirect('portal/giris', 'oyun/');
-$routes->addRedirect('portal/kayit', 'oyun/register');
 $routes->post('HaritaYonetimi/YenidenBaslat', 'HaritaYonetimi::YenidenBaslat');
 $routes->match(['get','post'], 'FreebsdTerminal', 'FreebsdTerminal::Index');
 $routes->match(['get','post'], 'FreebsdTerminal/Index', 'FreebsdTerminal::Index');

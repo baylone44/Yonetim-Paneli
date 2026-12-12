@@ -760,47 +760,6 @@ if (isset($_GET['islem'])) {
     $okc(['log' => 'Oyun veritabanı hazırlandı (Cark, Fırsat, Sezon, sistem anahtarları)' . ($r['fixed'] ? ' — ' . $r['fixed'] . ' uyum düzeltmesi yapıldı' : '') . $hw]);
   }
 
-  if ($adim === 'site') {
-    // Site veritabani (web market, site vitrin, destek talepleri ve oyuncu sitesi ayarlari)
-    $notes = [];
-    mysqli_report(MYSQLI_REPORT_OFF);
-    $m = mysqli_init(); $m->options(MYSQLI_OPT_CONNECT_TIMEOUT, 8);
-    if (!@$m->real_connect($c['SqlHost'], $c['SqlUser'], $c['SqlPassword'], null, $c['SqlPort'])) { $fail(WizardTools::friendly($m->connect_error)); }
-    $m->set_charset('utf8mb4');
-    $use = $c['SqlTable'];
-    $m->query('CREATE DATABASE IF NOT EXISTS `oyun_site` CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci');
-    if ($m->select_db('oyun_site')) {
-      $use = 'oyun_site';
-      $S['cfg']['WebshopDbHost'] = $c['SqlHost']; $S['cfg']['WebshopDbPort'] = (string) $c['SqlPort'];
-      $S['cfg']['WebshopDbName'] = 'oyun_site'; $S['cfg']['WebshopDbUser'] = $c['SqlUser']; $S['cfg']['WebshopDbPass'] = $c['SqlPassword'];
-    } else {
-      $m->select_db($c['SqlTable']);
-      $notes[] = 'oyun_site veritabanı oluşturulamadı (hosting yetkisi): oyuncu sitesi tabloları panel veritabanına (' . $c['SqlTable'] . ') kuruldu.';
-    }
-    $ex = $m->query("SHOW TABLES LIKE 'settings'");
-    if ($ex && !$ex->num_rows) {
-      $m->query('CREATE TABLE IF NOT EXISTS settings (anahtar VARCHAR(100) NOT NULL PRIMARY KEY, deger TEXT NULL) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4');
-    } elseif ($ex) {
-      // settings tablosu zaten var ama panelin şemasında (setting_id/setting_name/setting_content): oyuncu sitesi anahtar+deger sütunlarını bekler.
-      // Mevcut veri korunur; eksik sütunlar eklenir ve panel sütunları boş bırakılabilir yapılır (INSERT INTO settings (anahtar, deger) çalışsın).
-      $cols = [];
-      if ($rc = $m->query('SHOW COLUMNS FROM settings')) { while ($rw = $rc->fetch_assoc()) { $cols[strtolower($rw['Field'])] = $rw; } }
-      if ($cols && !isset($cols['anahtar'])) {
-        $m->query('ALTER TABLE settings ADD COLUMN anahtar VARCHAR(100) NULL DEFAULT NULL');
-        $m->query('ALTER TABLE settings ADD UNIQUE KEY uq_settings_anahtar (anahtar)');
-      }
-      if ($cols && !isset($cols['deger'])) { $m->query('ALTER TABLE settings ADD COLUMN deger TEXT NULL'); }
-      if (isset($cols['setting_name']) && $cols['setting_name']['Default'] === null) { $m->query("ALTER TABLE settings MODIFY setting_name VARCHAR(255) NOT NULL DEFAULT ''"); }
-      if (isset($cols['setting_content']) && strtoupper((string) $cols['setting_content']['Null']) === 'NO') { $m->query('ALTER TABLE settings MODIFY setting_content LONGTEXT NULL'); }
-      if (isset($cols['setting_id']) && stripos((string) $cols['setting_id']['Extra'], 'auto_increment') === false && stripos((string) $cols['setting_id']['Key'], 'PRI') !== false) { $m->query('ALTER TABLE settings MODIFY setting_id INT NOT NULL AUTO_INCREMENT'); }
-      $chk = $m->query("SHOW COLUMNS FROM settings LIKE 'anahtar'");
-      if (!$chk || !$chk->num_rows) { $fail('settings tablosuna anahtar/deger sütunları eklenemedi: ' . substr((string) $m->error, 0, 120) . ' — veritabanı kullanıcısına ALTER yetkisi verin.'); }
-      $notes[] = 'Var olan settings tablosuna oyuncu sitesi için anahtar/deger sütunları eklendi (mevcut kayıtlar korundu).';
-    }
-    $m->close();
-    $okc(['log' => 'Site veritabanı hazır (' . $use . ')', 'notes' => $notes]);
-  }
-
   if ($adim === 'hosting') { $okc(['log' => implode(' · ', WizardTools::hostingPrepare((string) ($c['SiteUrl'] ?? '')))]); }
 
   if ($adim === 'config') {
@@ -1136,7 +1095,6 @@ function adimlar() {
   A.push({id:'port_test', ad:'Panel kontrol portu seçiliyor (gerekirse yedek port / SSH tüneli) ve 3306 testi', w:4});
   A.push({id:'vds_oku', ad:'VDS’ten kanal, port ve saat dilimi okunuyor', w:3});
   A.push({id:'oyun', ad:'Oyun veritabanı hazırlanıyor (şema uyumu, HWID)', w:2});
-  A.push({id:'site', ad:'Site veritabanı hazırlanıyor', w:1});
   A.push({id:'hosting', ad:'Klasör izinleri ve Otopack hazırlanıyor', w:1});
   A.push({id:'config', ad:'Ayarlar kaydediliyor', w:1});
   A.push({id:'oyun_baslat', ad:'Oyun süreçleri başlatılıyor (db, auth, game99, channel1)', w:3});

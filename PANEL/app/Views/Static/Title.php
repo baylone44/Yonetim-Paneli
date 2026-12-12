@@ -91,8 +91,6 @@ if (WebTitle('Anasayfa')) {
   echo 'Hesap Kayıt';
 }else if (WebTitle('Yasaklar')) {
   echo 'Yasaklar';
-}else if (WebTitle('SiteVitrin')) {
-  echo 'Site Vitrin';
 }else if (WebTitle('Duyuru')) {
   echo 'Duyuru';
 }else if (WebTitle('Bakim')) {
@@ -113,16 +111,6 @@ if (WebTitle('Anasayfa')) {
   echo lang('NesneMarket.sayfa.nesneMarketEsya').' - '.lang('NesneMarket.sayfa.nesneMarket');
 }else if (WebTitle('NesneMarket') && WebTitle('Kategori')) {
   echo lang('NesneMarket.sayfa.kategoriler').' - '.lang('NesneMarket.sayfa.nesneMarket');
-}else if (WebTitle('WebMarket') && WebTitle('KutuEsyalar')) {
-  echo lang('WebMarket.sayfa.kutular').' - '.lang('WebMarket.sayfa.webMarket');
-}else if (WebTitle('WebMarket') && WebTitle('Kategoriler')) {
-  echo lang('WebMarket.sayfa.kategoriler').' - '.lang('WebMarket.sayfa.webMarket');
-}else if (WebTitle('WebMarket') && WebTitle('Cark')) {
-  echo lang('WebMarket.sayfa.cark').' - '.lang('WebMarket.sayfa.webMarket');
-}else if (WebTitle('WebMarket') && WebTitle('Yedek')) {
-  echo lang('WebMarket.sayfa.yedek').' - '.lang('WebMarket.sayfa.webMarket');
-}else if (WebTitle('WebMarket')) {
-  echo lang('WebMarket.sayfa.kutular').' - '.lang('WebMarket.sayfa.webMarket');
 }else if (WebTitle('EtkinlikKontrol') && WebTitle('BattlePass')) {
   echo 'Battle Pass - Etkinlik Kontrol';
 }else if (WebTitle('EtkinlikKontrol') && WebTitle('Firsat')) {

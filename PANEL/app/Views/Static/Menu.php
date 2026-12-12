@@ -298,45 +298,6 @@
                 <?php endif; ?>
               </div></div>
           <?php endif; ?>
-          <?php if (IsAllowedViewModule('webMarketGorebilsin') || IsAllowedViewModule('webMarketYedekAlabilsin')): ?>
-            <div class="dropend"><a class="dropdown-item dropdown-toggle" href="#mweb" data-bs-toggle="dropdown" data-bs-auto-close="outside" role="button" aria-expanded="false"><?=lang('WebMarket.sayfa.webMarket')?></a><div class="dropdown-menu">
-                <?php if (IsAllowedViewModule('webMarketGorebilsin')): ?>
-                  <a class="dropdown-item" href="<?=base_url('WebMarket/Urunler')?>" >
-                    <span class="nav-link-title">Ürünler</span>
-                  </a>
-                <?php endif; ?>
-                <?php if (IsAllowedViewModule('webMarketGorebilsin')): ?>
-                  <a class="dropdown-item" href="<?=base_url('WebMarket/Bannerlar')?>" >
-                    <span class="nav-link-title">Vitrin Bannerları</span>
-                  </a>
-                <?php endif; ?>
-                <?php if (IsAllowedViewModule('webMarketGorebilsin')): ?>
-                  <a class="dropdown-item" href="<?=base_url('WebMarket/Kategoriler')?>" >
-                    <span class="nav-link-title"><?=lang('WebMarket.sayfa.kategoriler')?></span>
-                  </a>
-                <?php endif; ?>
-                <?php if (IsAllowedViewModule('webMarketGorebilsin')): ?>
-                  <a class="dropdown-item" href="<?=base_url('WebMarket/Cark')?>" >
-                    <span class="nav-link-title"><?=lang('WebMarket.sayfa.cark')?></span>
-                  </a>
-                <?php endif; ?>
-                <?php if (IsAllowedViewModule('webMarketGorebilsin')): ?>
-                  <a class="dropdown-item" href="<?=base_url('DestekTalepleri')?>" >
-                    <span class="nav-link-title">Destek Talepleri</span>
-                  </a>
-                <?php endif; ?>
-                <?php if (IsAllowedViewModule('webMarketGorebilsin')): ?>
-                  <a class="dropdown-item" href="<?=base_url('SiteVitrin')?>" >
-                    <span class="nav-link-title">Site Vitrin</span>
-                  </a>
-                <?php endif; ?>
-                <?php if (IsAllowedViewModule('webMarketYedekAlabilsin')): ?>
-                  <a class="dropdown-item" href="<?=base_url('WebMarket/Yedek')?>" >
-                    <span class="nav-link-title"><?=lang('WebMarket.sayfa.yedek')?></span>
-                  </a>
-                <?php endif; ?>
-              </div></div>
-          <?php endif; ?>
 <?php $__grp = ob_get_clean(); if (strpos($__grp, '<a ') !== false): ?>
 <li class="nav-item dropdown">
 <a class="nav-link dropdown-toggle" href="javascript:void(0)" data-bs-toggle="dropdown" role="button" aria-expanded="false">

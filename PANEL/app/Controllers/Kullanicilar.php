@@ -472,13 +472,6 @@ class Kullanicilar extends BaseController
         'nesneMarketEsyaDuzenleyebilsin'        => (!empty($yetkiler->nesneMarketEsyaDuzenleyebilsin)?true:false),
         'nesneMarketEsyaSilebilsin'             => (!empty($yetkiler->nesneMarketEsyaSilebilsin)?true:false),
       ],
-      'webMarket' =>  [
-        'webMarketGorebilsin' => (!empty($yetkiler->webMarketGorebilsin)?true:false),
-        'webMarketEkleyebilsin' => (!empty($yetkiler->webMarketEkleyebilsin)?true:false),
-        'webMarketDuzenleyebilsin' => (!empty($yetkiler->webMarketDuzenleyebilsin)?true:false),
-        'webMarketSilebilsin' => (!empty($yetkiler->webMarketSilebilsin)?true:false),
-        'webMarketYedekAlabilsin' => (!empty($yetkiler->webMarketYedekAlabilsin)?true:false),
-      ],
     ];
     return view("{$this->viewFolder}/Yetkilendirme",$viewData);
   }

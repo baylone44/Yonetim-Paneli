@@ -4,6 +4,7 @@
 
 | Sürüm | Tarih | Değişen dosyalar | Kurulum özeti |
 |---|---|---|---|
+| v1.0.5 | 13.12.2026 | `Menu.php`, `Title.php`, `Routes.php`, `install.php`, `Kullanicilar.php` (PANEL); oyuncu sitesi modüllerine ait 30 dosya silindi | Oyuncu sitesi modülleri (Web Market, Site Vitrin, Destek Talepleri, eski Portal) kaldırıldı. Kurulum adımları ve silinecek dosyalar güncelleme zip’i içindeki `KURULUM_NOTU.txt` dosyasında. |
 | v1.0.4 | 13.12.2026 | `Menu.php`, `install.php`, `Bannerlar.php`, `Urunler.php`, `SiteVitrin/Index.php`, `DestekTalepleri/Index.php` (PANEL) | Web Oyuncu Pazarı kaldırıldı. Kurulum adımları ve silinecek dosyalar güncelleme zip’i içindeki `KURULUM_NOTU.txt` dosyasında. |
 | v1.0.3 | 13.12.2026 | `WizardTools.php`, `kur_vds.sh` (PANEL ve VDS) | Yeni VDS kurulumunda MariaDB 10.11 uyumu: bağlantıya açık ayar (`zz_mekan2.cnf`), `/tmp/mysql.sock`, `sql_mode=NO_ENGINE_SUBSTITUTION`, MySQL 5.5 istemcisine geri dönüş kaldırıldı. `app/Config/WizardTools.php` ve `baslangic_freebsd/kur_vds.sh` dosyalarını hostingde değiştirin; çalışan kurulu sunucuda işlem gerekmez. |
 | v1.0.2 | 12.12.2026 | `OtopilotMerkezi` (view), `otopilot.css`, `nasil_kullanilir.php`, `freebsd_control_api.py` | Otopilot Merkezi yeni görünümü ve küçük durum düzeltmesi. Panel dosyalarını yükleyin; VDS'te `freebsd_control_api.py` dosyasını `/usr/game/panel_control/` içine kopyalayıp `service m2control restart` çalıştırın. |
@@ -11,7 +12,7 @@
 
 PHP (CodeIgniter 4) ile yazılmış oyun sunucusu yönetim paneli, FreeBSD tarafında çalışan Kontrol API'si ve kurulum betikleri.
 
-**Sürüm:** v1.0.4
+**Sürüm:** v1.0.5
 
 ## Özellikler
 
@@ -20,8 +21,8 @@ PHP (CodeIgniter 4) ile yazılmış oyun sunucusu yönetim paneli, FreeBSD taraf
 | Hesap ve oyuncu | Hesap kaydı, oyuncu yönetimi, yasaklar, GM yetkileri, işlem kayıtları |
 | Eşya | Eşya yönetimi, **yükseltme (+ basma / dönüşüm)**, efsun, sandık içerikleri, ışınlanma yüzüğü |
 | Dünya | Harita yönetimi, canavar, metin taşı, NPC, boss duyurusu |
-| Etkinlik ve ekonomi | Etkinlik takvimi ve kontrolü, çark, balıkçılık, biyolog, nesne market, web market |
-| İletişim | Oyun içi duyuru, destek talepleri, wiki sayfaları |
+| Etkinlik ve ekonomi | Etkinlik takvimi ve kontrolü, çark, balıkçılık, biyolog, nesne market |
+| İletişim | Oyun içi duyuru, wiki sayfaları |
 | Sunucu | Sunucu kontrolü, FreeBSD terminali, bakım modu, sistem doktoru, veri taşıma |
 | Kurulum | Tek ekranlık kurulum sihirbazı (`install.php`) |
 
@@ -72,7 +73,6 @@ Sihirbazdaki "Hazır Paket ile Kur" seçeneği ayrı bir oyun sunucusu paketi (`
 |---|---|
 | Oyun sunucusu, kaynak kodu ve oyun istemcisi | Kendi sunucunuzu kullanmanız gerekir |
 | Eşya, harita ve NPC görselleri (`assets/img/icon`, `harita`, `npc`, `oyun`) | Panel çalışır, görseller boş görünür. Kendi dosyalarınızdan bu klasörlere koyabilirsiniz |
-| Oyuncu sitesi (`oyun/`) ve portal teması (`assets/portal`) | Oyuncu portalı sayfaları çalışmaz; panelde siteyi açan düğmeler gizlenir |
 | Otomatik yama istemcisi (`otopack/`) | Hazır yama programı gelmez |
 
 ## Güncellemeler
