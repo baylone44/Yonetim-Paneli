@@ -371,6 +371,9 @@ fi
 { [ -x /usr/local/libexec/mysqld ] || [ -x /usr/local/libexec/mariadbd ] || command -v mariadbd >/dev/null 2>&1 || command -v mysqld >/dev/null 2>&1; } || fail "MySQL/MariaDB sunucusu bulunamadi"
 command -v mysql >/dev/null 2>&1 || pkg_kur mariadb1011-client >/dev/null 2>&1
 command -v mysql >/dev/null 2>&1 || fail "mysql istemcisi bulunamadi"
+if [ ! -x /usr/local/libexec/mariadbd ] && ! command -v mariadbd >/dev/null 2>&1; then
+    log "UYARI: sunucuda MariaDB yerine eski bir MySQL kurulu; mevcut veri korunsun diye degistirilmedi (yeni kurulumda MariaDB 10.11 kurulur)"
+fi
 
 # 32 bit calistirma destegi (amd64'te /usr/lib32 + ld-elf32). i386'da gerekmez.
 pct 22 "32 bit oyun kutuphaneleri icin sistem destegi denetleniyor"
@@ -547,7 +550,7 @@ if [ -n "$(echo $MISS)" ]; then
     if [ "$ARCH" != "amd64" ] && [ -n "$(echo $(eksik_lib))" ]; then
         for l in $(eksik_lib); do
             case "$l" in
-                libIL*|libILU*|libILUT*) p=devil ;; libmysqlclient.so.18*) p=mysql55-client ;; libmysqlclient.so.20*) p=mysql57-client ;;
+                libIL*|libILU*|libILUT*) p=devil ;; libmysqlclient.so.18*) p=""; log "UYARI: libmysqlclient.so.18 pakette olmali (m2pack/libs); MySQL 5.5 istemcisi MariaDB 10.11 ile cakistigi icin kurulmaz" ;; libmysqlclient.so.20*) p=mysql57-client ;;
                 libmysqlclient.so.21*) p=mysql80-client ;; libmariadb*) p=mariadb-connector-c ;; libjpeg*) p=jpeg-turbo ;; libpng*) p=png ;;
                 libtiff*) p=tiff ;; libjasper*) p=jasper ;; liblcms*) p=lcms2 ;; libmng*) p=libmng ;; libcryptopp*) p=cryptopp ;;
                 libboost*) p=boost-libs ;; libstdc++*|libgcc_s*) p=gcc ;; libpython2.7*) p=python27 ;; liblua*) p=lua51 ;; libz.so*) p="" ;;
@@ -572,8 +575,13 @@ if [ -n "$MISS" ]; then log "UYARI: hala eksik kutuphane(ler): $MISS"; else log 
 pct 56 "MariaDB ayarlaniyor ve baslatiliyor"
 sysrc mysql_enable=YES >/dev/null 2>&1
 CD=/usr/local/etc/mysql/conf.d
-mkdir -p "$CD"
-cat > "$CD/mekan2.cnf" <<'M2_CNF'
+mkdir -p "$CD" /var/log/mysql
+id mysql >/dev/null 2>&1 && chown mysql:mysql /var/log/mysql
+# MariaDB 10.11 paketi conf.d/server.cnf ile bind-address=127.0.0.1 getirir. Dosyalar ada gore okunur:
+# bizim ayar EN SON okunsun diye adi zz_ ile baslar. db/game ikilileri conf'taki adresi kullanmaz,
+# /tmp/mysql.sock'a baglanir (MariaDB varsayilani /var/run/mysql/mysql.sock).
+rm -f "$CD/mekan2.cnf"
+cat > "$CD/zz_mekan2.cnf" <<'M2_CNF'
 [client]
 socket=/tmp/mysql.sock
 
@@ -581,7 +589,7 @@ socket=/tmp/mysql.sock
 socket=/tmp/mysql.sock
 bind-address=0.0.0.0
 skip-name-resolve
-sql_mode=
+sql_mode="NO_ENGINE_SUBSTITUTION"
 character-set-server=latin1
 collation-server=latin1_swedish_ci
 max_connections=600
@@ -589,9 +597,18 @@ max_allowed_packet=64M
 M2_CNF
 [ -f /usr/local/etc/mysql/my.cnf ] || printf '[mysqld]\n' > /usr/local/etc/mysql/my.cnf
 grep -q 'includedir' /usr/local/etc/mysql/my.cnf || printf '\n!includedir /usr/local/etc/mysql/conf.d/\n' >> /usr/local/etc/mysql/my.cnf
-for f in /usr/local/etc/mysql/my.cnf /usr/local/etc/my.cnf /etc/my.cnf; do
+for f in /usr/local/etc/mysql/my.cnf /usr/local/etc/mysql/conf.d/*.cnf /usr/local/etc/my.cnf /etc/my.cnf; do
     [ -f "$f" ] && sed -i '' -e 's/^[[:space:]]*skip-networking/#skip-networking/' "$f"
 done
+# MariaDB servis betigi su eski dosyalar dururken baslamayi reddeder: silinmez, yedege tasinir
+m2_eski_mycnf() {
+    [ -x /usr/local/libexec/mariadbd ] || command -v mariadbd >/dev/null 2>&1 || return 0
+    for f in /etc/my.cnf /usr/local/etc/my.cnf /var/db/mysql/my.cnf; do
+        [ -f "$f" ] || continue
+        mkdir -p "$YB" && mv "$f" "$YB/$(echo "$f" | tr / _)" && log "Eski ayar dosyasi yedege alindi (MariaDB servisi bununla baslamaz): $f"
+    done
+}
+m2_eski_mycnf
 
 mysql_up() { i=0; while [ $i -lt 40 ]; do mysqladmin ping >/dev/null 2>&1 && return 0; sleep 2; i=$((i+1)); done; return 1; }
 
@@ -609,7 +626,7 @@ mysql_stop_all() {
 
 # /var/db/mysql/*.err dosyasinin son 10 satiri (tek satir) - HATA mesajina eklenir
 mysql_err_tail() {
-    EF=$(ls -t /var/db/mysql/*.err 2>/dev/null | head -n 1)
+    EF=$(ls -t /var/db/mysql/*.err /var/log/mysql/*.err 2>/dev/null | head -n 1)
     if [ -n "$EF" ]; then
         echo "[$EF son 10 satir] $(tail -n 10 "$EF" 2>/dev/null | tr '\r\n|' '   ' | tr -s ' ' | cut -c1-1200)"
     else
@@ -790,6 +807,7 @@ if [ "$MYSQL_TUR" = ham ] || [ "$MYSQL_TUR" = hamdb ]; then
     chmod 750 /var/db/mysql
 fi
 # Root sifresi bilinmeyen (baska filesten gelen) veritabaninda: yetki tablolari atlanarak acilir, guncellenir, root soket girisi geri verilir
+m2_eski_mycnf
 mysql_root_kurtar() {
     log "MySQL root girisi reddedildi: kurtarma modunda (skip-grant-tables) yetkiler yeniden yaziliyor"
     mysql_stop_all
@@ -851,9 +869,9 @@ if ! mysql_up; then
     service mysql-server onestart >> "$LOGF" 2>&1
     if ! mysql_up; then
         log "Temiz kurulumdan sonra da baslamadi. $(mysql_err_tail)"
-        log "Sade ayar dosyasi (mekan2.cnf) ile son deneme yapiliyor"
+        log "Sade ayar dosyasi (zz_mekan2.cnf) ile son deneme yapiliyor"
         mysql_stop_all
-        printf '[client]\nsocket=/tmp/mysql.sock\n\n[mysqld]\nsocket=/tmp/mysql.sock\nsql_mode=\n' > "$CD/mekan2.cnf"
+        printf '[client]\nsocket=/tmp/mysql.sock\n\n[mysqld]\nsocket=/tmp/mysql.sock\nbind-address=0.0.0.0\nsql_mode="NO_ENGINE_SUBSTITUTION"\n' > "$CD/zz_mekan2.cnf"
         service mysql-server onestart >> "$LOGF" 2>&1
         mysql_up || fail "MariaDB baslatilamadi. $(mysql_err_tail)"
     fi
@@ -1083,11 +1101,11 @@ if [ -n "$SOURCEA" ]; then
         if [ "$DERLE" = 1 ]; then
             # Agir derleyici paketleri (gcc, boost, llvm) YALNIZ "Source Kur & Derle" secildiyse indirilir
             pct 80 "Derleme paketleri kuruluyor (gmake, gcc, boost, cryptopp, devil, mysql istemcisi)"
-            for pk in gmake gcc boost-all cryptopp devil mariadb-connector-c; do
+            for pk in gmake gcc boost-all cryptopp devil; do
                 pkg info -e "$pk" >/dev/null 2>&1 && continue
                 pkg_kur "$pk" && log "Derleme paketi kuruldu: $pk" || log "UYARI: derleme paketi kurulamadi: $pk"
             done
-            pkg info -e mariadb-connector-c >/dev/null 2>&1 || pkg info -x 'mysql.*-client' >/dev/null 2>&1 || pkg_kur mysql80-client >/dev/null 2>&1
+            [ -e /usr/local/lib/mysql/libmysqlclient.so ] || pkg_kur mariadb1011-client >/dev/null 2>&1
             command -v llvm-config >/dev/null 2>&1 || command -v clang >/dev/null 2>&1 || pkg_kur llvm >/dev/null 2>&1
         else
             log "Source Kur & Derle secilmedi: agir derleyici paketleri (gcc, boost, llvm) indirilmedi"

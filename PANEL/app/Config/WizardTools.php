@@ -1027,19 +1027,41 @@ m2_zt() { _zs="$1"; shift; if command -v timeout >/dev/null 2>&1; then timeout "
 if [ ! -x /usr/local/libexec/mysqld ] && [ ! -x /usr/local/libexec/mariadbd ]; then
   echo "NOT=MySQL/MariaDB sunucu paketi VDS'te yoktu, pkg ile kuruluyor"
   pkg -N >/dev/null 2>&1 || m2_zt 300 env ASSUME_ALWAYS_YES=yes pkg bootstrap -f >/dev/null 2>&1
-  for p in mariadb1011-server mysql57-server mysql56-server mariadb106-server mysql80-server; do m2_zt 1500 env ASSUME_ALWAYS_YES=yes pkg install -y $p >/dev/null 2>&1 && break; done
+  m2_zt 1500 env ASSUME_ALWAYS_YES=yes pkg install -y mariadb1011-server mariadb1011-client >/dev/null 2>&1
 fi
 { [ -x /usr/local/libexec/mysqld ] || [ -x /usr/local/libexec/mariadbd ]; } || { echo "HATA=mysql-server kurulamadi (pkg deposuna erisilemiyor olabilir)"; exit 21; }
 id mysql >/dev/null 2>&1 || { echo "HATA=mysql sistem kullanicisi yok"; exit 22; }
 sysrc mysql_enable=YES >/dev/null 2>&1
-# Eski Metin2 sorgulari icin sql_mode bos (MariaDB 10.2+ varsayilani siki moddur)
-mkdir -p /usr/local/etc/mysql/conf.d
-printf '[mysqld]\nsql_mode=NO_ENGINE_SUBSTITUTION\n' > /usr/local/etc/mysql/conf.d/mekan2.cnf
+# MariaDB 10.11 ayari. Dosya adi zz_: paketin conf.d/server.cnf'i (bind-address=127.0.0.1) ezmesin.
+# db/game ikilileri /tmp/mysql.sock'a baglanir; sql_mode eski Metin2 sorgulari/verisi icin gerekli.
+mkdir -p /usr/local/etc/mysql/conf.d /var/log/mysql
+chown mysql:mysql /var/log/mysql
+rm -f /usr/local/etc/mysql/conf.d/mekan2.cnf
+cat > /usr/local/etc/mysql/conf.d/zz_mekan2.cnf <<'M2_ZZ'
+[client]
+socket=/tmp/mysql.sock
+
+[mysqld]
+socket=/tmp/mysql.sock
+bind-address=0.0.0.0
+sql_mode="NO_ENGINE_SUBSTITUTION"
+character-set-server=latin1
+collation-server=latin1_swedish_ci
+max_connections=600
+max_allowed_packet=64M
+M2_ZZ
+chmod 644 /usr/local/etc/mysql/conf.d/zz_mekan2.cnf
 [ -f /usr/local/etc/mysql/my.cnf ] || printf '[mysqld]\n' > /usr/local/etc/mysql/my.cnf
 grep -q 'includedir' /usr/local/etc/mysql/my.cnf || printf '\n!includedir /usr/local/etc/mysql/conf.d/\n' >> /usr/local/etc/mysql/my.cnf
 for f in /usr/local/etc/mysql/my.cnf /usr/local/etc/mysql/conf.d/*.cnf /usr/local/etc/my.cnf /etc/my.cnf; do
   [ -f "$f" ] && sed -i '' -e 's/^[[:space:]]*bind-address.*/bind-address = 0.0.0.0/' -e 's/^[[:space:]]*skip-networking/#skip-networking/' "$f"
 done
+# MariaDB servis betigi su eski dosyalar dururken baslamaz: silinmez, yedege tasinir
+if [ -x /usr/local/libexec/mariadbd ]; then
+  for f in /etc/my.cnf /usr/local/etc/my.cnf; do
+    [ -f "$f" ] && mkdir -p "$OLD" && mv "$f" "$OLD/$(echo "$f" | tr / _)_$TSN"
+  done
+fi
 # 2) Arsivdeki oyun veritabani klasorlerini bul (eski mysql/ sistem klasoru ve InnoDB loglari ASLA kopyalanmaz)
 SRC=""
 for c in "$ST/var/db/mysql" "$ST/mysql" "$ST"; do
