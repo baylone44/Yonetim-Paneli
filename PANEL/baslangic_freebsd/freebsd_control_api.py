@@ -1307,6 +1307,7 @@ def _oto_tick():
     for name in watched:
         if core_pid(name):
             OTO_SEEN.add(name)
+            OTO_GAVE_UP.discard(name)     # elle (veya baska yoldan) acildi: "vazgecildi" isareti kalmasin
             continue
         if name not in OTO_SEEN:
             continue                      # bu surecte hic acik gorulmedi: otopilot acilmadan once kapaliydi

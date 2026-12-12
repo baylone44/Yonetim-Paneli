@@ -4,11 +4,12 @@
 
 | Sürüm | Tarih | Değişen dosyalar | Kurulum özeti |
 |---|---|---|---|
+| v1.0.2 | 12.12.2026 | `OtopilotMerkezi` (view), `otopilot.css`, `nasil_kullanilir.php`, `freebsd_control_api.py` | Otopilot Merkezi yeni görünümü ve küçük durum düzeltmesi. Panel dosyalarını yükleyin; VDS'te `freebsd_control_api.py` dosyasını `/usr/game/panel_control/` içine kopyalayıp `service m2control restart` çalıştırın. |
 | v1.0.1 | 12.12.2026 | `SebnemIksir` (controller, model, view), `Routes.php`, `Menu.php`, `Title.php`, `freebsd_control_api.py`, `panel_proto.py` | Şebnem & İksir Yönetimi. Panel dosyalarını yükleyin; VDS'te iki `.py` dosyasını `/usr/game/panel_control/` içine kopyalayıp `service m2control restart` çalıştırın. |
 
 PHP (CodeIgniter 4) ile yazılmış oyun sunucusu yönetim paneli, FreeBSD tarafında çalışan Kontrol API'si ve kurulum betikleri.
 
-**Sürüm:** v1.0.1
+**Sürüm:** v1.0.2
 
 ## Özellikler
 

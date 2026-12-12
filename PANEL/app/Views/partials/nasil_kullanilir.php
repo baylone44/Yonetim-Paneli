@@ -64,7 +64,7 @@ $nkBicim   = function ($t) { return preg_replace('/\*\*(.+?)\*\*/s', '<strong>$1
     <span class="nk-ic">?</span>
     <span class="nk-t">Nasıl Kullanılır?</span>
     <span class="nk-s"><?=esc($nkOzet)?></span>
-    <?php if ($nkDurum === 'anlik'): ?><span class="nk-rozet nk-anlik">Anlık Çalışır (Rebootsuz)</span><?php elseif ($nkDurum === 'reboot'): ?><span class="nk-rozet nk-reboot">Reboot Gerekir</span><?php endif; ?>
+    <?php if ($nkDurum === 'anlik'): ?><span class="nk-rozet nk-anlik"><?=esc($nkAnlikYazi ?? 'Anlık Çalışır (Rebootsuz)')?></span><?php elseif ($nkDurum === 'reboot'): ?><span class="nk-rozet nk-reboot">Reboot Gerekir</span><?php endif; ?>
     <svg class="nk-ch" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
   </button>
   <div class="nk-body">

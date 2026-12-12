@@ -1,5 +1,5 @@
 <?=view('Static/Header')?>
-<link rel="stylesheet" href="<?=base_url('assets/css/otopilot.css')?>?v=1">
+<link rel="stylesheet" href="<?=base_url('assets/css/otopilot.css')?>?v=3">
 <div class="container-xl op">
   <div class="page-header d-print-none mb-3">
     <div class="row align-items-center">
@@ -12,6 +12,7 @@
 <?=view('partials/nasil_kullanilir', [
   'nkKey'     => 'otopilot_merkezi',
   'nkDurum'   => 'anlik',
+  'nkAnlikYazi' => 'Anlık Çalışır',
   'nkOzet'    => 'Çöken kanalı otomatik yeniden başlatın, nedenini canlı syserr kayıtlarından okuyun.',
   'nkAdimlar' => [
     '**Otopilot Kurtarıcı** anahtarını açın: sunucu, sizin açtığınız çekirdekleri (auth, kanallar, game99) 10 saniyede bir denetler.',
@@ -32,6 +33,7 @@
       <div class="op-big" id="opBig">Otopilot Kurtarıcı yükleniyor…</div>
       <div class="op-sub" id="opSub"></div>
     </div>
+    <canvas class="op-ecg" id="opEcg" width="520" height="56" aria-hidden="true"></canvas>
     <div class="op-sw-wrap">
       <span class="op-badge unk" id="opSwTxt">—</span>
       <button type="button" class="op-sw" id="opSw" role="switch" aria-checked="false" aria-label="Otopilot Kurtarıcı" disabled></button>
@@ -138,12 +140,28 @@
     $('opCoresSub').textContent = d.alive ? '' : '(bekçi iş parçacığı çalışmıyor!)';
 
     var box = $('opCores'); box.textContent = '';
-    (d.cores||[]).forEach(function(c){
-      var n = el('div', 'op-core' + (c.running ? ' up' : '') + (c.gave_up ? ' giveup' : ''));
-      n.appendChild(el('i'));
-      var w = el('div'); w.appendChild(document.createTextNode(c.name));
-      var sm = el('small', null, (c.running ? 'çalışıyor' : 'kapalı') + (c.watched ? ' · izleniyor' : '') + (c.gave_up ? ' · vazgeçildi' : ''));
-      w.appendChild(sm); n.appendChild(w); box.appendChild(n);
+    var groups = {}, order = [];
+    (d.cores||[]).forEach(function(c){ var k = c.kanal || c.name; if (!groups[k]) { groups[k] = []; order.push(k); } groups[k].push(c); });
+    order.forEach(function(k){
+      var list = groups[k], up = list.filter(function(c){ return c.running; }).length;
+      var bad = list.some(function(c){ return c.watched && !c.running; });
+      var st = up === list.length ? 'up' : (bad ? 'bad' : (up ? 'part' : 'down'));
+      var g = el('div', 'op-grp ' + st);
+      var h = el('div', 'op-grp-h');
+      h.appendChild(el('b', null, k));
+      h.appendChild(el('span', 'op-grp-n', up + '/' + list.length));
+      g.appendChild(h);
+      list.forEach(function(c){
+        var r = el('div', 'op-core' + (c.running ? ' up' : '') + (c.gave_up ? ' giveup' : '') + (c.watched && !c.running ? ' crash' : ''));
+        r.appendChild(el('i'));
+        r.appendChild(el('span', 'op-core-n', c.name));
+        var tags = el('span', 'op-core-t');
+        tags.appendChild(el('em', c.running ? 'ok' : 'off', c.running ? 'çalışıyor' : 'kapalı'));
+        if (c.watched) tags.appendChild(el('em', 'eye', 'izleniyor'));
+        if (c.gave_up) tags.appendChild(el('em', 'warn', 'vazgeçildi'));
+        r.appendChild(tags); g.appendChild(r);
+      });
+      box.appendChild(g);
     });
     if (!box.children.length) box.appendChild(el('div','op-empty','Çekirdek bulunamadı.'));
 
@@ -163,8 +181,63 @@
     });
     if (!tb.children.length) { var er = el('tr'); var ec = el('td','op-empty','Henüz otomatik kurtarma yapılmadı.'); ec.colSpan = 5; er.appendChild(ec); tb.appendChild(er); }
 
+    var down = (d.cores||[]).some(function(c){ return c.watched && !c.running; });
+    var gave = (d.cores||[]).some(function(c){ return c.gave_up; });
+    ecg.mode = !d.enabled ? 'off' : (down || !d.alive ? 'bad' : 'ok');
     buildTabs(d.channels || []);
   }
+
+  /* ---------- kalp ritmi (EKG) ---------- */
+  var ecg = { mode:'off' };
+  (function(){
+    var cv = $('opEcg'); if (!cv || !cv.getContext) return;
+    var cx = cv.getContext('2d'), W = cv.width, H = cv.height, mid = H*0.62;
+    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var buf = new Array(W).fill(mid), x = 0, phase = 0, last = 0, bLen = 150, bAmp = 1, bDrift = 0;
+    // bir atım: P dalgası, QRS sivri tepe, T dalgası (piksel cinsinden ofsetler)
+    function beat(p, len){
+      var t = p/len;
+      if (t < .10) return -4*Math.sin(t/.10*Math.PI);
+      if (t > .20 && t < .23) return  6*((t-.20)/.03);
+      if (t >= .23 && t < .27) return  6 - 44*((t-.23)/.04);
+      if (t >= .27 && t < .31) return -38 + 54*((t-.27)/.04);
+      if (t >= .31 && t < .34) return  16 - 16*((t-.31)/.03);
+      if (t > .45 && t < .62) return -8*Math.sin((t-.45)/.17*Math.PI);
+      return 0;
+    }
+    function col(){
+      var s = getComputedStyle(cv.closest('.op'));
+      var v = ecg.mode === 'ok' ? '--op-ok' : ecg.mode === 'bad' ? '--op-bad' : ecg.mode === 'warn' ? '--op-warn' : '--op-muted';
+      return s.getPropertyValue(v).trim() || '#0f8a5f';
+    }
+    function draw(ts){
+      requestAnimationFrame(draw);
+      if (document.hidden) return;
+      if (ts - last < 34) return; last = ts;               // yavaş akış
+      var steps = reduce ? 0 : 1;
+      for (var k=0; k<steps; k++){
+        var y = mid;
+        if (ecg.mode === 'ok'){                            // sağlıklı: her atım biraz farklı (aralık, boy, taban sapması)
+          if (phase >= bLen){ phase = 0; bLen = 120 + Math.random()*90|0; bAmp = .75 + Math.random()*.5; bDrift = (Math.random()-.5)*3; }
+          y = mid + bDrift + bAmp*beat(phase, bLen) + (Math.random()-.5)*.8;
+          phase++;
+        } else { phase = bLen; }                           // kapalı/durmuş: düz çizgi (kırmızı = kanal durdu)
+        buf[x] = y; x = (x+1) % W;
+      }
+      cx.clearRect(0,0,W,H);
+      var c = col(); cx.lineWidth = 2; cx.lineJoin = 'round'; cx.strokeStyle = c; cx.shadowColor = c; cx.shadowBlur = ecg.mode==='off' ? 0 : 8;
+      cx.beginPath();
+      var gap = 14, started = false;
+      for (var i=0; i<W; i++){
+        var idx = (x + i) % W, fade = i > W-gap;     // en yeni noktadan önce küçük boşluk
+        if (i >= W-gap) { started = false; continue; }
+        if (!started) { cx.moveTo(i, buf[idx]); started = true; } else cx.lineTo(i, buf[idx]);
+      }
+      cx.stroke();
+      if (ecg.mode !== 'off'){ cx.shadowBlur = 12; cx.fillStyle = c; cx.beginPath(); cx.arc(W-gap-1, buf[(x+W-gap-1)%W], 3, 0, 6.3); cx.fill(); }
+    }
+    requestAnimationFrame(draw);
+  })();
   function buildTabs(chs){
     var list = ['all'].concat(chs.filter(function(c){ return c !== 'db'; }), ['db']);
     var key = list.join('|'); if (key === state.tabsKey) return; state.tabsKey = key;
