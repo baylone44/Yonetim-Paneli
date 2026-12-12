@@ -4,7 +4,7 @@
 
 | Sürüm | Tarih | Değişen dosyalar | Kurulum özeti |
 |---|---|---|---|
-| v1.0.4 | 13.12.2026 | `install.php` (PANEL) | Oyuncu portalı (`oyun/`) bulunmayan kurulumda Oyuncu Pazarı adımı hata vermek yerine atlanır. `install.php` dosyasını hostingde değiştirin; kurulumu bitmiş panelde işlem gerekmez. |
+| v1.0.4 | 13.12.2026 | `Menu.php`, `install.php`, `Bannerlar.php`, `Urunler.php`, `SiteVitrin/Index.php`, `DestekTalepleri/Index.php` (PANEL) | Web Oyuncu Pazarı kaldırıldı. Kurulum adımları ve silinecek dosyalar güncelleme zip’i içindeki `KURULUM_NOTU.txt` dosyasında. |
 | v1.0.3 | 13.12.2026 | `WizardTools.php`, `kur_vds.sh` (PANEL ve VDS) | Yeni VDS kurulumunda MariaDB 10.11 uyumu: bağlantıya açık ayar (`zz_mekan2.cnf`), `/tmp/mysql.sock`, `sql_mode=NO_ENGINE_SUBSTITUTION`, MySQL 5.5 istemcisine geri dönüş kaldırıldı. `app/Config/WizardTools.php` ve `baslangic_freebsd/kur_vds.sh` dosyalarını hostingde değiştirin; çalışan kurulu sunucuda işlem gerekmez. |
 | v1.0.2 | 12.12.2026 | `OtopilotMerkezi` (view), `otopilot.css`, `nasil_kullanilir.php`, `freebsd_control_api.py` | Otopilot Merkezi yeni görünümü ve küçük durum düzeltmesi. Panel dosyalarını yükleyin; VDS'te `freebsd_control_api.py` dosyasını `/usr/game/panel_control/` içine kopyalayıp `service m2control restart` çalıştırın. |
 | v1.0.1 | 12.12.2026 | `SebnemIksir` (controller, model, view), `Routes.php`, `Menu.php`, `Title.php`, `freebsd_control_api.py`, `panel_proto.py` | Şebnem & İksir Yönetimi. Panel dosyalarını yükleyin; VDS'te iki `.py` dosyasını `/usr/game/panel_control/` içine kopyalayıp `service m2control restart` çalıştırın. |
