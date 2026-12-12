@@ -801,6 +801,12 @@ if (isset($_GET['islem'])) {
     }
     $m->close();
 
+    // oyuncu portali (oyun/) pakette yoksa yalniz bu kisim atlanir; veritabani/settings adimi yukarida tamamlandi
+    if (!is_file($root . '/oyun/pazar/lib.php')) {
+      $notes[] = 'Oyuncu portalı (oyun/ klasörü) pakette olmadığı için Oyuncu Pazarı kurulumu atlandı.';
+      $okc(['log' => 'Oyuncu portalı yok: Oyuncu Pazarı adımı atlandı', 'notes' => $notes]);
+    }
+
     // oyun/app/config dosyalarindaki baglanti sabitleri
     $setDef = function (string $file, array $vals) {
       if (!is_file($file) || !is_writable($file)) { return false; }
