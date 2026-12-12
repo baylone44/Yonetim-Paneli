@@ -72,7 +72,7 @@ Sihirbazdaki "Hazır Paket ile Kur" seçeneği ayrı bir oyun sunucusu paketi (`
 |---|---|
 | Oyun sunucusu, kaynak kodu ve oyun istemcisi | Kendi sunucunuzu kullanmanız gerekir |
 | Eşya, harita ve NPC görselleri (`assets/img/icon`, `harita`, `npc`, `oyun`) | Panel çalışır, görseller boş görünür. Kendi dosyalarınızdan bu klasörlere koyabilirsiniz |
-| Oyuncu sitesi (`oyun/`) ve portal teması (`assets/portal`) | Portal ve Oyuncu Pazarı sayfaları çalışmaz; sihirbaz pazar adımını atlar |
+| Oyuncu sitesi (`oyun/`) ve portal teması (`assets/portal`) | Oyuncu portalı sayfaları çalışmaz; panelde siteyi açan düğmeler gizlenir |
 | Otomatik yama istemcisi (`otopack/`) | Hazır yama programı gelmez |
 
 ## Güncellemeler

@@ -760,10 +760,8 @@ if (isset($_GET['islem'])) {
     $okc(['log' => 'Oyun veritabanı hazırlandı (Cark, Fırsat, Sezon, sistem anahtarları)' . ($r['fixed'] ? ' — ' . $r['fixed'] . ' uyum düzeltmesi yapıldı' : '') . $hw]);
   }
 
-  if ($adim === 'pazar') {
-    // oyun/ (oyuncu sitesi) bu dagitimda yoksa adimi atla
-    if (!is_file($root . '/oyun/pazar/lib.php')) { $okc(['log' => 'Oyuncu Pazarı atlandı (oyun/ klasörü bu pakette yok)', 'notes' => []]); }
-    // Oyuncu Pazari: site veritabani, oyun config dosyalari, pazar tablolari, oyun ici NPC gorevi
+  if ($adim === 'site') {
+    // Site veritabani (web market, site vitrin, destek talepleri ve oyuncu sitesi ayarlari)
     $notes = [];
     mysqli_report(MYSQLI_REPORT_OFF);
     $m = mysqli_init(); $m->options(MYSQLI_OPT_CONNECT_TIMEOUT, 8);
@@ -783,7 +781,7 @@ if (isset($_GET['islem'])) {
     if ($ex && !$ex->num_rows) {
       $m->query('CREATE TABLE IF NOT EXISTS settings (anahtar VARCHAR(100) NOT NULL PRIMARY KEY, deger TEXT NULL) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4');
     } elseif ($ex) {
-      // settings tablosu zaten var ama panelin şemasında (setting_id/setting_name/setting_content): Pazar/oyun sitesi anahtar+deger sütunlarını bekler.
+      // settings tablosu zaten var ama panelin şemasında (setting_id/setting_name/setting_content): oyuncu sitesi anahtar+deger sütunlarını bekler.
       // Mevcut veri korunur; eksik sütunlar eklenir ve panel sütunları boş bırakılabilir yapılır (INSERT INTO settings (anahtar, deger) çalışsın).
       $cols = [];
       if ($rc = $m->query('SHOW COLUMNS FROM settings')) { while ($rw = $rc->fetch_assoc()) { $cols[strtolower($rw['Field'])] = $rw; } }
@@ -797,58 +795,10 @@ if (isset($_GET['islem'])) {
       if (isset($cols['setting_id']) && stripos((string) $cols['setting_id']['Extra'], 'auto_increment') === false && stripos((string) $cols['setting_id']['Key'], 'PRI') !== false) { $m->query('ALTER TABLE settings MODIFY setting_id INT NOT NULL AUTO_INCREMENT'); }
       $chk = $m->query("SHOW COLUMNS FROM settings LIKE 'anahtar'");
       if (!$chk || !$chk->num_rows) { $fail('settings tablosuna anahtar/deger sütunları eklenemedi: ' . substr((string) $m->error, 0, 120) . ' — veritabanı kullanıcısına ALTER yetkisi verin.'); }
-      $notes[] = 'Var olan settings tablosuna Pazar için anahtar/deger sütunları eklendi (mevcut kayıtlar korundu).';
+      $notes[] = 'Var olan settings tablosuna oyuncu sitesi için anahtar/deger sütunları eklendi (mevcut kayıtlar korundu).';
     }
     $m->close();
-
-    // oyuncu portali (oyun/) pakette yoksa yalniz bu kisim atlanir; veritabani/settings adimi yukarida tamamlandi
-    if (!is_file($root . '/oyun/pazar/lib.php')) {
-      $notes[] = 'Oyuncu portalı (oyun/ klasörü) pakette olmadığı için Oyuncu Pazarı kurulumu atlandı.';
-      $okc(['log' => 'Oyuncu portalı yok: Oyuncu Pazarı adımı atlandı', 'notes' => $notes]);
-    }
-
-    // oyun/app/config dosyalarindaki baglanti sabitleri
-    $setDef = function (string $file, array $vals) {
-      if (!is_file($file) || !is_writable($file)) { return false; }
-      $t = (string) file_get_contents($file);
-      foreach ($vals as $k => $v) {
-        $t = preg_replace_callback('/define\(\s*([\'"])' . preg_quote($k, '/') . '\1\s*,\s*([\'"])(.*?)\2\s*\)/s', function ($mm) use ($k, $v) {
-          return "define('" . $k . "', '" . addcslashes((string) $v, "'\\") . "')";
-        }, $t);
-      }
-      return file_put_contents($file, $t) !== false;
-    };
-    $gv = ['GAME_DB_HOST' => $c['Metin2Host'], 'GAME_DB_USER' => $c['Metin2User'], 'GAME_DB_PASS' => $c['Metin2Password'], 'GAME_DB_PORT' => (string) $c['Metin2DbPort']];
-    $okW = $setDef($root . '/oyun/app/config/database.php', $gv + ['URL' => rtrim($c['SiteUrl'], '/') . '/oyun/', 'DB_HOST' => $c['SqlHost'], 'DB_NAME' => $use, 'DB_USER' => $c['SqlUser'], 'DB_PASS' => $c['SqlPassword']]);
-    $setDef($root . '/oyun/app/config/gamedatabase.php', $gv);
-    if (!$okW) { $fail('oyun/app/config/database.php bulunamadı ya da yazılamıyor: oyun klasörünü yükleyip izinleri 775 yapın.'); }
-
-    // pazar tablolari
-    try {
-      require_once $root . '/oyun/pazar/lib.php';
-      require_once $root . '/oyun/pazar/charlib.php';
-      require_once $root . '/oyun/pazar/ext.php';
-      \Pz::install(); \Pz::migrate(); \PzChar::install(); \PzX::install();
-      try { \Pz::installGame(); } catch (\Throwable $x) { $notes[] = 'Oyun veritabanında player.pz_inbox tablosu kurulamadı (' . substr($x->getMessage(), 0, 90) . '): oyundaki Yaşlı Kadın ile eşya gönderme çalışmaz.'; }
-    } catch (\Throwable $x) { $fail('Pazar tabloları kurulamadı: ' . substr($x->getMessage(), 0, 160)); }
-
-    // oyun ici NPC gorevi (Yasli Kadin)
-    $qf = $root . '/sql/pazar_npc.quest';
-    if (is_file($qf) && $vdsIpOk && $sshPass !== '') {
-      $gd = preg_replace('/[^A-Za-z0-9_\/.\-]/', '', (string) ($S['gamedir'] ?? '/usr/game'));
-      $sc = "QD=$gd/share/locale/turkey/quest\n[ -d \"\$QD\" ] || QD=\$(ls -d $gd/share/locale/*/quest 2>/dev/null | head -1)\n"
-        . "if [ -z \"\$QD\" ] || [ ! -d \"\$QD\" ]; then echo HATA=quest_klasoru_yok; else\ncat > \"\$QD/pazar_npc.quest\" <<'M2_QUEST_EOF'\n" . str_replace("\r", '', (string) file_get_contents($qf)) . "\nM2_QUEST_EOF\n"
-        . "grep -q '^pazar_npc.quest' \"\$QD/quest_list\" 2>/dev/null || { [ -n \"\$(tail -c1 \"\$QD/quest_list\" 2>/dev/null)\" ] && echo >> \"\$QD/quest_list\"; echo pazar_npc.quest >> \"\$QD/quest_list\"; }\n"
-        // Quest dosyasi DERLENMELI (qc -> object/): yalniz yazmak yetmez, derlenmeyen gorev oyunda calismaz (esya birakinca hicbir sey olmaz)
-        . "cd \"\$QD\" && { [ -x ./qc ] || chmod +x ./qc ./qc_x64 2>/dev/null; mkdir -p object; ./qc pazar_npc.quest >/tmp/m2_qc.out 2>&1 || ./qc_x64 pazar_npc.quest >/tmp/m2_qc.out 2>&1; }\n"
-        . "if ls object 2>/dev/null | grep -qi pazar_npc; then echo QUEST_DERLENDI; else echo QUEST_DERLENMEDI; tail -n 5 /tmp/m2_qc.out 2>/dev/null; fi\n"
-        . "echo QUEST_TAMAM\nfi\n";
-      $r = WizardTools::vdsSh($vdsIp, $sshPort, $sshPass, $sc, 40);
-      if (!empty($r['ok']) && strpos($r['out'], 'QUEST_DERLENDI') !== false) { $notes[] = 'Yaşlı Kadın görevi (pazar_npc.quest) VDS’e yazıldı ve derlendi: oyunda bir GM’in /reload q komutunu çalıştırması (ya da oyunun yeniden başlatılması) gerekir. NPC 9006 haritada durmalı.'; }
-      elseif (!empty($r['ok']) && strpos($r['out'], 'QUEST_TAMAM') !== false) { $notes[] = 'Yaşlı Kadın görevi VDS’e yazıldı ama DERLENEMEDİ: VDS’te quest klasöründe “./qc pazar_npc.quest” çalıştırın, sonra /reload q yapın.'; }
-      else { $notes[] = 'Yaşlı Kadın görevi VDS’e yazılamadı: sql/pazar_npc.quest dosyasını elle quest klasörüne koyup quest_list’e ekleyin.'; }
-    } else { $notes[] = 'Yaşlı Kadın görevi atlandı (VDS bilgisi yok): sql/pazar_npc.quest dosyasını elle quest klasörüne koyun.'; }
-    $okc(['log' => 'Oyuncu Pazarı kuruldu (' . $use . ' veritabanı, oyun config dosyaları, pazar tabloları)', 'notes' => $notes]);
+    $okc(['log' => 'Site veritabanı hazır (' . $use . ')', 'notes' => $notes]);
   }
 
   if ($adim === 'hosting') { $okc(['log' => implode(' · ', WizardTools::hostingPrepare((string) ($c['SiteUrl'] ?? '')))]); }
@@ -1186,7 +1136,7 @@ function adimlar() {
   A.push({id:'port_test', ad:'Panel kontrol portu seçiliyor (gerekirse yedek port / SSH tüneli) ve 3306 testi', w:4});
   A.push({id:'vds_oku', ad:'VDS’ten kanal, port ve saat dilimi okunuyor', w:3});
   A.push({id:'oyun', ad:'Oyun veritabanı hazırlanıyor (şema uyumu, HWID)', w:2});
-  A.push({id:'pazar', ad:'Oyuncu Pazarı kuruluyor (site veritabanı, tablolar, oyun görevi)', w:3});
+  A.push({id:'site', ad:'Site veritabanı hazırlanıyor', w:1});
   A.push({id:'hosting', ad:'Klasör izinleri ve Otopack hazırlanıyor', w:1});
   A.push({id:'config', ad:'Ayarlar kaydediliyor', w:1});
   A.push({id:'oyun_baslat', ad:'Oyun süreçleri başlatılıyor (db, auth, game99, channel1)', w:3});

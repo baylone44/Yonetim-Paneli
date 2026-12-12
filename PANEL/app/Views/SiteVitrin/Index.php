@@ -73,7 +73,7 @@
         <h1 class="page-title">Site Vitrin</h1>
       </div>
       <div class="col-auto d-flex gap-2">
-        <a class="btn btn-outline-primary" href="<?=esc($siteUrl)?>" target="_blank" rel="noopener">Siteyi aç</a>
+        <?php if (is_file(FCPATH . 'oyun/index.php')): ?><a class="btn btn-outline-primary" href="<?=esc($siteUrl)?>" target="_blank" rel="noopener">Siteyi aç</a><?php endif; ?>
         <?php if ($canEdit): ?><button type="button" class="btn btn-outline-secondary" id="svCache">Önbelleği temizle</button><?php endif; ?>
       </div>
     </div>

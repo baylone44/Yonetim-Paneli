@@ -306,11 +306,6 @@
                   </a>
                 <?php endif; ?>
                 <?php if (IsAllowedViewModule('webMarketGorebilsin')): ?>
-                  <a class="dropdown-item" href="<?=base_url('Pazar/Index')?>" >
-                    <span class="nav-link-title">Oyuncu Pazarı</span>
-                  </a>
-                <?php endif; ?>
-                <?php if (IsAllowedViewModule('webMarketGorebilsin')): ?>
                   <a class="dropdown-item" href="<?=base_url('WebMarket/Bannerlar')?>" >
                     <span class="nav-link-title">Vitrin Bannerları</span>
                   </a>
@@ -333,11 +328,6 @@
                 <?php if (IsAllowedViewModule('webMarketGorebilsin')): ?>
                   <a class="dropdown-item" href="<?=base_url('SiteVitrin')?>" >
                     <span class="nav-link-title">Site Vitrin</span>
-                  </a>
-                <?php endif; ?>
-                <?php if (IsAllowedViewModule('webMarketGorebilsin')): ?>
-                  <a class="dropdown-item" href="<?=base_url('oyun/')?>" target="_blank" rel="noopener">
-                    <span class="nav-link-title">Oyuncu Portalı (siteyi aç)</span>
                   </a>
                 <?php endif; ?>
                 <?php if (IsAllowedViewModule('webMarketYedekAlabilsin')): ?>

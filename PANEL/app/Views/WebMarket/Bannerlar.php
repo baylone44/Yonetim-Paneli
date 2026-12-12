@@ -4,7 +4,7 @@
     <div class="row align-items-center">
       <div class="col"><div class="page-pretitle">Web Market <?php if (!empty($dbName)): ?><span class="badge bg-azure-lt ms-1">DB: <?=esc($dbName)?></span><?php endif; ?></div><h1 class="page-title">Vitrin Bannerları</h1></div>
       <div class="col-auto d-flex gap-2">
-        <a class="btn btn-dark" target="_blank" rel="noopener" href="<?=base_url('oyun/shop')?>">Marketi aç</a>
+        <?php if (is_file(FCPATH . 'oyun/index.php')): ?><a class="btn btn-dark" target="_blank" rel="noopener" href="<?=base_url('oyun/shop')?>">Marketi aç</a><?php endif; ?>
         <?php if ($can['add']): ?><button type="button" class="btn btn-primary" id="bnYeni">Banner Ekle</button><?php endif; ?>
       </div>
     </div>
