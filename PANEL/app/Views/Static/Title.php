@@ -133,6 +133,8 @@ if (WebTitle('Anasayfa')) {
   echo 'Etkinlik Kontrol';
 }else if (WebTitle('BossDuyuru')) {
   echo 'Boss Duyuru Yönetimi';
+}else if (WebTitle('SebnemIksir')) {
+  echo 'Şebnem & İksir Yönetimi';
 }else if (WebTitle('EfsunYonetimi')) {
   echo 'Efsun Yönetimi';
 }else if (WebTitle('EtkinlikTakvimi')) {

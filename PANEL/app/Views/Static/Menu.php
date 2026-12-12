@@ -157,6 +157,12 @@
                     <span class="nav-link-title">Efsun Yönetimi</span>
                   </a>
                 <?php endif; ?>
+                <?php if (session('is_admin') || IsAllowedViewModule('esyaGorebilsin')): ?>
+                  <a class="dropdown-item" href="<?=base_url('SebnemIksir/Index')?>">
+                    <span class="nav-link-icon d-inline-block"><svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 3h6"/><path d="M10 3v5l-4.5 9a3 3 0 0 0 2.7 4h7.6a3 3 0 0 0 2.7 -4l-4.5 -9v-5"/><path d="M7 15h10"/></svg></span>
+                    <span class="nav-link-title">Şebnem &amp; İksir Yönetimi</span>
+                  </a>
+                <?php endif; ?>
                 <?php if (IsAllowedViewModule('yukseltmeGorebilsin')): ?>
                   <a class="dropdown-item" href="<?=base_url('Yukseltme/Index')?>" >
                     <span class="nav-link-icon d-inline-block">

@@ -1546,6 +1546,8 @@ class Handler(BaseHTTPRequestHandler):
         if panel_proto is None:
             return self._json(500, {"ok": False, "error": "panel_proto.py sunucuda yuklu degil"})
         try:
+            if action == "blend_get":
+                return self._json(200, panel_proto.action_blend_get())
             if action == "proto_rows":
                 raw = (qs.get("vnums") or [""])[0]
                 if not re.fullmatch(r"[0-9]{1,10}(,[0-9]{1,10}){0,499}", raw):
@@ -1563,10 +1565,15 @@ class Handler(BaseHTTPRequestHandler):
             if not ACTION_LOCK.acquire(timeout=5):
                 return self._json(409, {"ok": False, "error": "baska bir islem suruyor"})
             try:
-                res = panel_proto.action_apply(payload.get("patches"))
+                if action == "blend_apply":
+                    res = panel_proto.action_blend_apply(payload.get("rows"))
+                else:
+                    res = panel_proto.action_apply(payload.get("patches"))
             finally:
                 ACTION_LOCK.release()
-            if res.get("ok"):
+            if res.get("ok") and action == "blend_apply":
+                add_event("proto", "blend.txt: %d sebnem guncellendi" % len(res.get("applied", [])), None)
+            elif res.get("ok"):
                 add_event("proto", "item_proto.txt: %d guncelleme, %d yeni esya" % (
                     len(res.get("applied", [])), len(res.get("added", []))), None)
             return self._json(200, res)
@@ -1864,7 +1871,7 @@ class Handler(BaseHTTPRequestHandler):
                 except ValueError as e:
                     return self._json(400, {"ok": False, "error": str(e)})
                 return self._locked(lambda: action_proto_gold(items))
-            if action in ("proto_rows", "proto_apply"):
+            if action in ("proto_rows", "proto_apply", "blend_get", "blend_apply"):
                 return self._proto(action, qs)
             if action in ("mob_rows", "mob_apply", "mob_spawns"):
                 return self._mob(action, qs)

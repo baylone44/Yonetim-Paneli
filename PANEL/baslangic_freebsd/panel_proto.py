@@ -384,3 +384,118 @@ def _validate(data, vnums):
             int(s(i))
         for i in list(range(15, 16)) + [17, 19, 21, 23, 25, 27] + list(range(28, 37)):
             int(s(i))
+
+
+# ---------------------------------------------------------------- blend.txt (sebnem degerleri)
+# game core blend.txt'yi yalnizca ACILISTA okur (RELOAD p yetmez); panel bunu kullaniciya soyler.
+BLEND = "/usr/game/share/locale/turkey/blend.txt"
+BLEND_LEVELS = 5
+# apply_type icin izinli adlar (game/src/constants.cpp c_aApplyTypeNames). Taninmayan ad
+# core acilisinda blend.txt'nin TAMAMINI bozar; bu yuzden beyaz liste disi yazilmaz.
+BLEND_APPLY_NAMES = frozenset("""
+MAX_HP MAX_SP CON INT STR DEX ATTACK_SPEED MOVE_SPEED CAST_SPEED HP_REGEN SP_REGEN POISON_PCT STUN_PCT SLOW
+CRITICAL_PCT PENETRATE_PCT ATTBONUS_HUMAN ATTBONUS_ANIMAL ATTBONUS_UNDEAD ATTBONUS_DEVIL STEAL_HP STEAL_SP
+MANA_BURN_PCT BLOCK DODGE RESIST_SWORD RESIST_TWOHAND RESIST_DAGGER RESIST_BELL RESIST_FAN RESIST_BOW RESIST_FIRE
+RESIST_ELEC RESIST_MAGIC RESIST_WIND REFLECT_MELEE REFLECT_CURSE POISON_REDUCE KILL_SP_RECOVER EXP_DOUBLE_BONUS
+GOLD_DOUBLE_BONUS ITEM_DROP_BONUS KILL_HP_RECOVER ADD_BOW_DISTANCE ATT_BONUS DEF_BONUS MAGIC_ATT_GRADE
+MAGIC_DEF_GRADE MAX_STAMINA ATT_BONUS_TO_WARRIOR ATT_BONUS_TO_ASSASSIN ATT_BONUS_TO_SURA ATT_BONUS_TO_SHAMAN
+ATT_BONUS_TO_MONSTER MALL_ATTBONUS MALL_DEFBONUS MALL_EXPBONUS MALL_ITEMBONUS MALL_GOLDBONUS MAX_HP_PCT MAX_SP_PCT
+SKILL_DAMAGE_BONUS NORMAL_HIT_DAMAGE_BONUS SKILL_DEFEND_BONUS NORMAL_HIT_DEFEND_BONUS PCBANG_EXP_BONUS
+PCBANG_DROP_BONUS RESIST_WARRIOR RESIST_ASSASSIN RESIST_SURA RESIST_SHAMAN ENERGY COSTUME_ATTR_BONUS
+MAGIC_ATTBONUS_PER MELEE_MAGIC_ATTBONUS_PER RESIST_ICE RESIST_EARTH RESIST_DARK RESIST_CRITICAL RESIST_PENETRATE
+ATT_BONUS_TO_WOLFMAN RESIST_WOLFMAN RESIST_CLAW ANTI_RESIST_MAGIC ATTBONUS_METIN RESIST_MONSTER ATTBONUS_ELEC
+ATTBONUS_FIRE ATTBONUS_ICE ATTBONUS_WIND ATTBONUS_EARTH ATTBONUS_DARK ANTI_SWORD ANTI_TWOHAND ANTI_DAGGER ANTI_BELL
+ANTI_FAN ANTI_BOW ANTI_HUMAN ATT_MONSTER_NEW ATT_BOSS ATTBONUS_ELEMENT PVM_NORM_HIT_BONUS
+""".split())
+
+
+def _blend_parse(lines):
+    """satir listesi -> {vnum: {"apply": ad, "apply_value": satir_no, "apply_duration": satir_no}}"""
+    out, cur = {}, None
+    for i, ln in enumerate(lines):
+        if ln.startswith(b"#"):
+            continue
+        tok = ln.split()
+        if not tok:
+            continue
+        key = tok[0].lower()
+        if key == b"section":
+            cur = {}
+        elif cur is None:
+            continue
+        elif key == b"item_vnum" and len(tok) > 1 and tok[1].isdigit():
+            cur["vnum"] = int(tok[1])
+        elif key == b"apply_type" and len(tok) > 1:
+            cur["apply"] = tok[1].decode("ascii", "replace")
+            cur["apply_line"] = i
+        elif key in (b"apply_value", b"apply_duration"):
+            cur[key.decode()] = i
+        elif key == b"end":
+            if "vnum" in cur:
+                out.setdefault(cur["vnum"], cur)  # core ilk eslesen bolumu kullanir
+            cur = None
+    return out
+
+
+def _blend_nums(line):
+    return [int(x) for x in line.split()[1:1 + BLEND_LEVELS] if x.lstrip(b"-").isdigit()]
+
+
+def action_blend_get():
+    if not os.path.isfile(BLEND):
+        return {"ok": False, "error": "blend.txt bulunamadi"}
+    lines = _read(BLEND).split(b"\n")
+    items = []
+    for vnum, s in sorted(_blend_parse(lines).items()):
+        if "apply_value" not in s or "apply_duration" not in s:
+            continue
+        items.append({"vnum": vnum, "apply": s.get("apply", ""),
+                      "values": _blend_nums(lines[s["apply_value"]]),
+                      "durations": _blend_nums(lines[s["apply_duration"]])})
+    return {"ok": True, "items": items}
+
+
+def _blend_list(raw, lo, hi, what):
+    if not isinstance(raw, list) or len(raw) != BLEND_LEVELS:
+        raise ProtoError("%s: %d kademe gerekli" % (what, BLEND_LEVELS))
+    out = []
+    for v in raw:
+        iv = _to_int(v, what)
+        if not lo <= iv <= hi:
+            raise ProtoError("%s %d..%d araliginda olmali" % (what, lo, hi))
+        out.append(iv)
+    return out
+
+
+def action_blend_apply(rows):
+    if not isinstance(rows, list) or not rows or len(rows) > 100:
+        raise ProtoError("rows bos veya cok buyuk")
+    lines = _read(BLEND).split(b"\n")
+    secs = _blend_parse(lines)
+    done = []
+    for r in rows:
+        vnum = _to_int((r or {}).get("vnum"), "vnum")
+        s = secs.get(vnum)
+        if not s or "apply_value" not in s or "apply_duration" not in s:
+            raise ProtoError("blend.txt icinde %d bolumu yok" % vnum)
+        apply_name = r.get("apply")
+        if apply_name:
+            if apply_name not in BLEND_APPLY_NAMES:
+                raise ProtoError("gecersiz efsun turu")
+            i = s.get("apply_line")
+            if i is None:
+                raise ProtoError("blend.txt: %d icin apply_type satiri yok" % vnum)
+            indent = lines[i][:len(lines[i]) - len(lines[i].lstrip())]
+            tail = b"\r" if lines[i].endswith(b"\r") else b""
+            lines[i] = indent + b"apply_type\t" + apply_name.encode() + tail
+        for key, nums in (("apply_value",_blend_list(r.get("values"), 0, 1000000, "deger")),
+                          ("apply_duration", _blend_list(r.get("durations"), 1, 31536000, "sure"))):
+            old = lines[s[key]]
+            indent = old[:len(old) - len(old.lstrip())]
+            tail = b"\r" if old.endswith(b"\r") else b""
+            lines[s[key]] = indent + key.encode() + b"".join(b"\t%d" % n for n in nums) + tail
+        done.append(vnum)
+    stamp = time.strftime("%Y%m%d_%H%M%S")
+    backup = _backup(BLEND, stamp)
+    _atomic_write(BLEND, b"\n".join(lines))
+    return {"ok": True, "applied": done, "backup": backup}

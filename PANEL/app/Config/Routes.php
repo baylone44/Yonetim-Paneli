@@ -254,3 +254,11 @@ $routes->get('OyunKonsepti', 'OyunKonsepti::Index');
 $routes->get('OyunKonsepti/Index', 'OyunKonsepti::Index');
 $routes->get('OyunKonsepti/Veri', 'OyunKonsepti::Veri');
 foreach (['Onizle', 'Uygula', 'GeriDon', 'OzelKaydet'] as $okUc) { $routes->post('OyunKonsepti/' . $okUc, 'OyunKonsepti::' . $okUc); }
+
+// ---- Sebnem & Iksir Yonetimi ----
+$routes->get('SebnemIksir', 'SebnemIksir::Index');
+$routes->get('SebnemIksir/Index', 'SebnemIksir::Index');
+$routes->get('SebnemIksir/Liste', 'SebnemIksir::Liste');
+$routes->get('SebnemIksir/KarakterAra', 'SebnemIksir::KarakterAra');
+$routes->post('SebnemIksir/Kaydet', 'SebnemIksir::Kaydet');
+$routes->post('SebnemIksir/SetGonder', 'SebnemIksir::SetGonder');
