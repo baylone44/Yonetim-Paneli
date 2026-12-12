@@ -1,0 +1,32 @@
+#!/bin/sh
+#
+# PROVIDE: panel_drop_sync
+# REQUIRE: LOGIN NETWORKING mysql
+# KEYWORD: shutdown
+#
+# Panel Mob Drop canli senkron: panel_reload_flag.reload_drop=1 ->
+# drop_default -> mob_drop_item.txt (oyun mtime ile rebootsuz okur)
+# Etkinlestir: sysrc panel_drop_sync_enable=YES
+# DB bilgileri: /usr/game/panel_sync/panel_drop_sync.env (chmod 600)
+#
+. /etc/rc.subr
+
+name="panel_drop_sync"
+rcvar="panel_drop_sync_enable"
+
+load_rc_config $name
+# rc ortaminda PATH dar olur: mysql istemcisi /usr/local/bin altinda
+PATH=$PATH:/usr/local/bin:/usr/local/sbin
+export PATH
+: ${panel_drop_sync_enable:="NO"}
+: ${panel_drop_sync_python:="/usr/local/bin/python3.9"}
+: ${panel_drop_sync_script:="/usr/game/panel_sync/panel_drop_sync.py"}
+: ${panel_drop_sync_env_file:="/usr/game/panel_sync/panel_drop_sync.env"}
+
+pidfile="/var/run/${name}.pid"
+procname="/usr/sbin/daemon"
+command="/usr/sbin/daemon"
+# Betik kendi logunu /var/log/panel_drop_sync.log'a yazar
+command_args="-r -R 3 -P ${pidfile} -o /var/log/panel_drop_sync.out -t ${name} ${panel_drop_sync_python} ${panel_drop_sync_script}"
+
+run_rc_command "$1"

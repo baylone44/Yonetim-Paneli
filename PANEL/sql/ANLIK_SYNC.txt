@@ -1,0 +1,31 @@
+Anlik aktif/pasif (dosya indirmeden)
+=====================================
+
+Panelde kategori veya harita switch degisince MySQL updated_at yenilenir.
+FreeBSD'de panel_tring_sync.py calisirsa ~4 sn icinde:
+  pre_qc/tring.lua + collection/item/tring.lua yazar ve ./qc calistirir.
+
+KURULUM (FreeBSD, bir kez):
+
+1) panel_tring_sync.py dosyasini FreeBSD'ye kopyala, ornek:
+   /usr/main/srv1/share/locale/germany/quest/panel_tring_sync.py
+
+2a) Panel MySQL FreeBSD'den erisilebiliyorsa (Windows LAN IP):
+   setenv TRING_DB_HOST 203.0.113.10
+   setenv TRING_DB_USER root
+   setenv TRING_DB_PASS ""
+   setenv TRING_DB_NAME player
+   setenv TRING_INTERVAL 4
+   cd /usr/main/srv1/share/locale/germany/quest
+   python3 panel_tring_sync.py &
+
+2b) Veya panel URL (paneldeki sync token ile):
+   setenv TRING_PANEL_URL "http://203.0.113.10/IsinlanmaYuzugu/QuestRaw?token=PANELDEKI_TOKEN"
+   python3 panel_tring_sync.py &
+
+3) Panel: aktif/pasif cevir veya "Oyuna uygula"
+4) Ilk sefer oyunda: /reload q
+   Sonraki degisimlerde qc yeter (core'a gore; gerekirse tekrar /reload q)
+
+Not: Hosting paneli FreeBSD LAN'a ulasamiyorsa sync FreeBSD tarafinda
+calismali (DB veya URL ile Windows panele erisir).

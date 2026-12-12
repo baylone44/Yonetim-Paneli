@@ -1,0 +1,12 @@
+*.log
+error_log
+*.bak
+*.bak_*
+*.rar
+*.zip
+*.tar.gz
+__pycache__/
+*.pyc
+PANEL/writable/*
+!PANEL/writable/.htaccess
+!PANEL/writable/harita_araclari/

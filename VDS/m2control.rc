@@ -1,0 +1,27 @@
+#!/bin/sh
+#
+# PROVIDE: m2control
+# REQUIRE: LOGIN NETWORKING
+# KEYWORD: shutdown
+#
+# Metin2 panel kontrol API (port 19501) - /usr/game
+# Etkinlestir: sysrc m2control_enable=YES
+#
+. /etc/rc.subr
+
+name="m2control"
+rcvar="m2control_enable"
+
+load_rc_config $name
+: ${m2control_enable:="NO"}
+: ${m2control_python:="/usr/local/bin/python3.9"}
+: ${m2control_script:="/usr/game/panel_control/freebsd_control_api.py"}
+: ${m2control_log:="/var/log/m2control.log"}
+
+pidfile="/var/run/${name}.pid"
+procname="/usr/sbin/daemon"
+command="/usr/sbin/daemon"
+# -r -R 3: cokerse 3 sn sonra yeniden baslat ; -P: daemon'un kendi pid'i
+command_args="-r -R 3 -P ${pidfile} -o ${m2control_log} -t ${name} ${m2control_python} ${m2control_script}"
+
+run_rc_command "$1"

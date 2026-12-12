@@ -1,0 +1,73 @@
+/* Canavar Yönetim Merkezi — esya-pro.css üzerine ek stiller (açık/koyu tema uyumlu) */
+
+/* rank rozetleri */
+.cp-r0{background:var(--ep-bg2);color:var(--ep-mute);border-color:var(--ep-line)}
+.cp-r1{background:rgba(22,163,74,.13);color:#16a34a}
+.cp-r2{background:rgba(37,99,235,.12);color:#2563eb}
+.cp-r3{background:rgba(124,58,237,.13);color:#7c3aed}
+.cp-r4{background:rgba(234,88,12,.14);color:#ea580c}
+.cp-r5{background:rgba(220,38,38,.14);color:#dc2626}
+body.theme-dark .cp-r1{color:#86efac}body.theme-dark .cp-r2{color:#93c5fd}body.theme-dark .cp-r3{color:#c4b5fd}
+body.theme-dark .cp-r4{color:#fdba74}body.theme-dark .cp-r5{color:#fca5a5}
+/* tür rozetleri */
+.cp-t0{background:rgba(220,38,38,.1);color:#dc2626}
+.cp-t1{background:rgba(14,116,144,.13);color:#0e7490}
+.cp-t2{background:rgba(217,119,6,.15);color:#d97706}
+.cp-t3{background:rgba(124,58,237,.13);color:#7c3aed}
+.cp-t4{background:rgba(100,116,139,.15);color:#64748b}
+.cp-t5{background:rgba(219,39,119,.12);color:#db2777}
+.cp-t6{background:rgba(22,163,74,.13);color:#16a34a}
+body.theme-dark .cp-t0{color:#fca5a5}body.theme-dark .cp-t1{color:#67e8f9}body.theme-dark .cp-t2{color:#fcd34d}
+body.theme-dark .cp-t3{color:#c4b5fd}body.theme-dark .cp-t4{color:#cbd5e1}body.theme-dark .cp-t5{color:#f9a8d4}body.theme-dark .cp-t6{color:#86efac}
+.cp-b-warn{background:rgba(180,83,9,.14);color:var(--ep-warn);border:1px solid rgba(180,83,9,.3);display:inline-flex;padding:2px 10px;border-radius:999px;font-size:.76rem;font-weight:700}
+.cp-mini{font-size:.68rem;padding:1px 7px;margin-left:6px;vertical-align:middle}
+.cp-drop{display:inline-flex;align-items:center;gap:8px;font-size:.84rem;max-width:230px}
+.cp-drop img{width:28px;height:28px;image-rendering:pixelated;flex:none;background:var(--ep-bg2);border:1px solid var(--ep-line);border-radius:7px;padding:2px}
+.cp-drop span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cp-drop.miss{color:var(--ep-bad)}
+
+/* drop item seçici */
+.cp-picker{position:relative}
+.cp-picked{display:flex;align-items:center;gap:10px;min-height:46px;margin-bottom:8px;padding:6px 10px;border:1px dashed var(--ep-line);border-radius:10px;background:var(--ep-bg2);font-weight:600}
+.cp-picked img{width:36px;height:36px;image-rendering:pixelated;border-radius:8px;background:var(--ep-bg);border:1px solid var(--ep-line);padding:2px}
+.cp-picked .cp-x{margin-left:auto;cursor:pointer;color:var(--ep-mute);font-size:1.1rem;line-height:1;padding:2px 8px;border-radius:7px}
+.cp-picked .cp-x:hover{color:var(--ep-bad);background:rgba(192,57,43,.12)}
+.cp-picked small{color:var(--ep-mute);font-weight:500}
+.cp-results{position:absolute;left:0;right:0;top:100%;z-index:30;margin-top:4px;max-height:280px;overflow:auto;background:var(--ep-bg);border:1px solid var(--ep-line);border-radius:12px;box-shadow:var(--ep-shadow)}
+.cp-res{display:flex;align-items:center;gap:10px;padding:7px 12px;cursor:pointer;color:var(--ep-text)}
+.cp-res:hover,.cp-res.act{background:var(--ep-accent-soft)}
+.cp-res img{width:30px;height:30px;image-rendering:pixelated;flex:none}
+.cp-res .cp-noimg{width:30px;height:30px;border-radius:7px;background:var(--ep-bg2);border:1px solid var(--ep-line);flex:none}
+.cp-res b{font-weight:700}.cp-res small{color:var(--ep-mute);margin-left:auto;font-variant-numeric:tabular-nums}
+.cp-none{padding:12px;color:var(--ep-mute);text-align:center;font-size:.85rem}
+
+/* doğduğu haritalar */
+.cp-spawn{display:flex;flex-wrap:wrap;gap:8px}
+.cp-map{display:flex;flex-direction:column;gap:2px;padding:8px 12px;border:1px solid var(--ep-line);border-radius:10px;background:var(--ep-bg);min-width:170px}
+.cp-map b{font-size:.86rem}
+.cp-map small{color:var(--ep-mute);font-size:.74rem}
+.cp-map .cp-via{font-size:.7rem;color:var(--ep-accent);font-weight:700}
+
+/* toplu önizleme */
+.cp-up{color:var(--ep-ok);font-weight:700}.cp-down{color:var(--ep-bad);font-weight:700}
+.cp-prevwrap{border:1px solid var(--ep-line);border-radius:12px;overflow:auto;max-height:340px}
+.cp-prevwrap table{width:100%;font-size:.84rem;margin:0}
+.cp-prevwrap th,.cp-prevwrap td{padding:7px 12px;border-bottom:1px solid var(--ep-line);white-space:nowrap;color:var(--ep-text)}
+.cp-prevwrap thead th{position:sticky;top:0;background:var(--ep-bg2);color:var(--ep-mute);font-size:.72rem;text-transform:uppercase;z-index:2}
+.cp-sum{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.cp-sum span{padding:4px 12px;border-radius:999px;background:var(--ep-accent-soft);color:var(--ep-accent);font-weight:700;font-size:.82rem}
+
+/* iç içe modallar ve select2 */
+.select2-container{z-index:20080!important}
+.ep-mc .select2-container--default .select2-selection--single{height:38px;background:var(--ep-bg);border-color:var(--ep-line)}
+.ep-mc .select2-container--default .select2-selection--single .select2-selection__rendered{line-height:36px;color:var(--ep-text)}
+.ep-mc .select2-container--default .select2-selection--single .select2-selection__arrow{height:36px}
+.select2-dropdown{background:var(--ep-bg,#fff);border-color:var(--ep-line,#ddd);color:var(--ep-text,inherit)}
+.ep-mc .dataTables_wrapper,.ep-mc .dataTables_processing{color:var(--ep-text)}
+.ep-mc table.dataTable tbody td,.ep-mc table.dataTable thead th{color:var(--ep-text);background:transparent!important;border-color:var(--ep-line)!important}
+
+/* Modal kaydirma duzeltmesi: form, modal-content ile modal-body arasina girdigi icin govde kaydirilamiyordu */
+.ep-mc>form{display:flex;flex-direction:column;min-height:0;max-height:calc(100vh - 3.5rem);overflow:hidden}
+.ep-mc>form>.ep-mbody{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.ep-mc>form>.ep-mhead,.ep-mc>form>.modal-footer,.ep-mc>form>.ep-mfoot{flex:0 0 auto}
+.modal-dialog-scrollable .ep-mc{max-height:100%}

@@ -1,0 +1,7 @@
+# from uiitemshop.py
+0=Fırsat
+1=Kostüm
+2=Silah Fişi
+3=Saç Stili
+4=Kanat
+5=Binek

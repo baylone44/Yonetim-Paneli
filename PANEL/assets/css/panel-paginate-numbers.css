@@ -1,0 +1,68 @@
+/* PANEL_PG2 + FIRST/LAST */
+.dataTables_wrapper .dataTables_paginate {
+  display: flex !important;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 10px 6px !important;
+}
+.dataTables_wrapper .dataTables_paginate span {
+  display: inline-flex !important;
+  flex-wrap: wrap;
+  gap: 4px;
+  float: none !important;
+}
+.dataTables_wrapper .dataTables_paginate .paginate_button {
+  min-width: 38px !important;
+  height: 38px !important;
+  margin: 0 !important;
+  padding: 0 10px !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px !important;
+  border: 1px solid #d0d5dd !important;
+  background: #fff !important;
+  color: #111827 !important;
+  box-shadow: none !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+  float: none !important;
+}
+.dataTables_wrapper .dataTables_paginate .paginate_button:hover {
+  background: #f3f4f6 !important;
+  color: #111 !important;
+}
+.dataTables_wrapper .dataTables_paginate .paginate_button.current,
+.dataTables_wrapper .dataTables_paginate .paginate_button.current:hover {
+  background: #eff6ff !important;
+  color: #1d4ed8 !important;
+  border-color: #93c5fd !important;
+}
+.dataTables_wrapper .dataTables_paginate .paginate_button.disabled {
+  opacity: .35 !important;
+}
+/* Onceki / Sonraki gizle */
+.dataTables_wrapper .dataTables_paginate .paginate_button.previous,
+.dataTables_wrapper .dataTables_paginate .paginate_button.next,
+.dataTables_wrapper .dataTables_paginate a.paginate_button.previous,
+.dataTables_wrapper .dataTables_paginate a.paginate_button.next {
+  display: none !important;
+}
+/* Ilk / Son goster */
+.dataTables_wrapper .dataTables_paginate .paginate_button.first,
+.dataTables_wrapper .dataTables_paginate .paginate_button.last,
+.dataTables_wrapper .dataTables_paginate a.paginate_button.first,
+.dataTables_wrapper .dataTables_paginate a.paginate_button.last {
+  display: inline-flex !important;
+  min-width: 44px !important;
+  background: #111827 !important;
+  color: #fff !important;
+  border-color: #111827 !important;
+}
+.dataTables_wrapper .dataTables_paginate .paginate_button.first:hover,
+.dataTables_wrapper .dataTables_paginate .paginate_button.last:hover {
+  background: #1f2937 !important;
+  color: #fbbf24 !important;
+}

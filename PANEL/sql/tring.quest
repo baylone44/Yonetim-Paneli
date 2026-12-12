@@ -1,0 +1,98 @@
+quest tring begin
+  state start begin
+    when 70058.use begin
+      if pc.is_busy() then say("Acik pencereleri kapat.") return end
+      say_title("Isinlanma Yuzugu")
+      say("Nereye isinlanmak istersin?")
+      local s = select("Koyler", "Diger", "Kapat")
+      if s == 1 then
+        say("Birini sec")
+        local ss = select("K.Bayrak 1.Koy", "K.Bayrak 2.Koy", "S.Bayrak 1.Koy", "S.Bayrak 2.Koy", "M.Bayrak 1.Koy", "M.Bayrak 2.Koy", "Vazgec")
+      if ss == 1 then
+        if pc.get_level() < 1 or pc.get_level() > 99 then say("Seviye (1-99)") return end
+        local e = pc.get_empire()
+        local wx, wy = 469300, 964200
+        if e == 2 then wx, wy = 469300, 964200 end
+        if e == 3 then wx, wy = 469300, 964200 end
+        say("K.Bayrak 1.Koy bolgesine isinlaniyorsun.")
+        wait()
+        if pc.is_dead() == false then pc.warp(wx, wy) end
+        return
+      end
+      if ss == 2 then
+        if pc.get_level() < 1 or pc.get_level() > 99 then say("Seviye (1-99)") return end
+        local e = pc.get_empire()
+        local wx, wy = 360800, 877600
+        if e == 2 then wx, wy = 360800, 877600 end
+        if e == 3 then wx, wy = 360800, 877600 end
+        say("K.Bayrak 2.Koy bolgesine isinlaniyorsun.")
+        wait()
+        if pc.is_dead() == false then pc.warp(wx, wy) end
+        return
+      end
+      if ss == 3 then
+        if pc.get_level() < 1 or pc.get_level() > 99 then say("Seviye (1-99)") return end
+        local e = pc.get_empire()
+        local wx, wy = 55700, 157900
+        if e == 2 then wx, wy = 55700, 157900 end
+        if e == 3 then wx, wy = 55700, 157900 end
+        say("S.Bayrak 1.Koy bolgesine isinlaniyorsun.")
+        wait()
+        if pc.is_dead() == false then pc.warp(wx, wy) end
+        return
+      end
+      if ss == 4 then
+        if pc.get_level() < 1 or pc.get_level() > 99 then say("Seviye (1-99)") return end
+        local e = pc.get_empire()
+        local wx, wy = 138500, 234900
+        if e == 2 then wx, wy = 138500, 234900 end
+        if e == 3 then wx, wy = 138500, 234900 end
+        say("S.Bayrak 2.Koy bolgesine isinlaniyorsun.")
+        wait()
+        if pc.is_dead() == false then pc.warp(wx, wy) end
+        return
+      end
+      if ss == 5 then
+        if pc.get_level() < 1 or pc.get_level() > 99 then say("Seviye (1-99)") return end
+        local e = pc.get_empire()
+        local wx, wy = 969600, 278400
+        if e == 2 then wx, wy = 969600, 278400 end
+        if e == 3 then wx, wy = 969600, 278400 end
+        say("M.Bayrak 1.Koy bolgesine isinlaniyorsun.")
+        wait()
+        if pc.is_dead() == false then pc.warp(wx, wy) end
+        return
+      end
+      if ss == 6 then
+        if pc.get_level() < 1 or pc.get_level() > 99 then say("Seviye (1-99)") return end
+        local e = pc.get_empire()
+        local wx, wy = 873100, 242600
+        if e == 2 then wx, wy = 873100, 242600 end
+        if e == 3 then wx, wy = 873100, 242600 end
+        say("M.Bayrak 2.Koy bolgesine isinlaniyorsun.")
+        wait()
+        if pc.is_dead() == false then pc.warp(wx, wy) end
+        return
+      end
+        return
+      end
+      if s == 2 then
+        say("Birini sec")
+        local ss = select("savas", "Vazgec")
+      if ss == 1 then
+        if pc.get_level() < 1 or pc.get_level() > 99 then say("Seviye (1-99)") return end
+        local e = pc.get_empire()
+        local wx, wy = 433, 697
+        if e == 2 then wx, wy = 433, 697 end
+        if e == 3 then wx, wy = 433, 697 end
+        say("savas bolgesine isinlaniyorsun.")
+        wait()
+        if pc.is_dead() == false then pc.warp(wx, wy) end
+        return
+      end
+        return
+      end
+      if s == 3 then return end
+    end
+  end
+end

@@ -1,0 +1,15 @@
+PANEL — TEK PAKETLİ KURULUM  (11.12.2026 00:30)
+====================================================
+
+ 1) GEREKLI_SISTEM_GEREKSINIMLERI.txt dosyasını okuyun.
+ 2) Bu ZIP'i sitenizin ana dizinine (public_html) yükleyip "Extract / Çıkar" yapın.
+ 3) vds_hepsi.tar.gz paketini (yaklaşık 400 MB) aynı klasöre FTP/cPanel ile koyun — kurulum "Hazır Paket Bulundu" diye tanır.
+    Koymazsanız kurulum ekranından seçersiniz; paket 5 MB'lık parçalarla yüklenir (hosting yükleme limiti sorun olmaz).
+ 4) Tarayıcıdan  http://ALAN-ADINIZ/install.php  adresini açın, kurulum türünü seçin (Hazır Paket / Kendi Dosyalarım / Kurulu Oyuna Bağla) ve 3 bölümü doldurun:
+      Bölüm 1: Site Veritabanı (ad, kullanıcı, şifre)
+      Bölüm 2: Oyun Sunucusu (VDS IP, SSH root şifresi; seçilen karta göre paket ya da game/mysql/source arşivleri)
+      Bölüm 3: Panel Yönetici Hesabı
+    "Kurulumu Başlat"a basın. Sihirbaz ön kontrol yapar, paketi VDS'e aktarır, VDS'te arka planda kurar ve canlı ilerleme gösterir.
+ 5) Kurulum bitince Başlangıç Kartı açılır: Hazır Oyun Bağlantı Paketi (.zip) ve tüm bilgiler (.txt) indirilebilir; ekran otomatik kilitlenir. "Kurulum Günlüğünü İndir" ile kaydı saklayabilirsiniz.
+
+NOT: Kurulum ekranı kurulum bitene kadar herkese açıktır; ZIP'i açar açmaz kurulumu yapın.

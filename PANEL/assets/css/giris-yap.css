@@ -1,0 +1,147 @@
+/* SUNUCU - Yonetim Paneli Giris Ekrani (koyu cam efekti) */
+:root{
+  --gy-gold:#e8c26a;
+  --gy-gold-2:#b88a2e;
+  --gy-teal:#19e6d0;
+  --gy-teal-2:#0fb5a6;
+  --gy-text:#e6f1ef;
+  --gy-muted:#8fa9a6;
+  --gy-red:#ff5d6c;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body.gy-body{
+  font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  color:var(--gy-text);
+  min-height:100vh;
+  display:flex;align-items:center;justify-content:center;
+  padding:24px 16px;
+  overflow-x:hidden;
+  background:
+    radial-gradient(1200px 600px at 50% 105%,rgba(25,230,208,.18),transparent 60%),
+    radial-gradient(900px 500px at 15% 0%,rgba(232,194,106,.10),transparent 60%),
+    linear-gradient(160deg,#04141a 0%,#06232a 38%,#0a2a3d 70%,#07121f 100%);
+  position:relative;
+}
+/* Kale + savasci siluetleri (yerel SVG, harici baglanti yok) */
+.gy-scene{position:fixed;inset:0;z-index:0;pointer-events:none}
+.gy-scene svg{position:absolute;left:0;bottom:0;width:100%;height:62%}
+.gy-moon{position:absolute;top:9%;right:12%;width:120px;height:120px;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,#f4fbf8,#bfe9e2 55%,#6fb9b1);
+  box-shadow:0 0 80px 18px rgba(25,230,208,.25);opacity:.85}
+.gy-stars{position:absolute;inset:0;
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 18%,#fff,transparent),
+    radial-gradient(1px 1px at 28% 8%,#cfeee9,transparent),
+    radial-gradient(1.5px 1.5px at 44% 22%,#fff,transparent),
+    radial-gradient(1px 1px at 63% 12%,#cfeee9,transparent),
+    radial-gradient(1.5px 1.5px at 78% 30%,#fff,transparent),
+    radial-gradient(1px 1px at 90% 6%,#cfeee9,transparent),
+    radial-gradient(1px 1px at 6% 38%,#cfeee9,transparent),
+    radial-gradient(1px 1px at 52% 4%,#fff,transparent);
+  opacity:.7;animation:gyTwinkle 6s ease-in-out infinite alternate}
+@keyframes gyTwinkle{from{opacity:.45}to{opacity:.85}}
+.gy-mist{position:absolute;left:0;right:0;bottom:0;height:35%;
+  background:linear-gradient(to top,rgba(4,20,26,.95),transparent)}
+
+.gy-wrap{position:relative;z-index:2;width:100%;max-width:430px}
+
+/* Durum rozeti */
+.gy-status{display:flex;justify-content:center;margin-bottom:16px}
+.gy-badge{display:inline-flex;align-items:center;gap:8px;padding:7px 16px;border-radius:999px;
+  font-size:12.5px;letter-spacing:.3px;
+  background:rgba(8,32,38,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  border:1px solid rgba(25,230,208,.35);color:#bff7ef}
+.gy-badge .dot{width:9px;height:9px;border-radius:50%;background:var(--gy-teal);
+  box-shadow:0 0 10px var(--gy-teal);animation:gyPulse 1.8s infinite}
+.gy-badge.off{border-color:rgba(255,93,108,.45);color:#ffc2c8}
+.gy-badge.off .dot{background:var(--gy-red);box-shadow:0 0 10px var(--gy-red)}
+@keyframes gyPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.8)}}
+
+/* Cam kart + altin-turkuaz neon cerceve */
+.gy-card{position:relative;border-radius:20px;padding:34px 30px 22px;
+  background:linear-gradient(145deg,rgba(14,46,54,.55),rgba(6,22,32,.62));
+  backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);
+  box-shadow:0 20px 60px rgba(0,0,0,.55),0 0 38px rgba(25,230,208,.12),inset 0 1px 0 rgba(255,255,255,.08)}
+.gy-card::before{content:"";position:absolute;inset:0;border-radius:20px;padding:1.5px;
+  background:linear-gradient(135deg,var(--gy-gold),rgba(25,230,208,.9) 45%,rgba(25,230,208,.25) 70%,var(--gy-gold));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+
+.gy-head{text-align:center;margin-bottom:24px}
+.gy-logo{margin:0;font-size:46px;font-weight:800;letter-spacing:10px;padding-left:10px;
+  background:linear-gradient(180deg,#fff3c4 0%,var(--gy-gold) 45%,var(--gy-gold-2) 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 0 14px rgba(232,194,106,.35));line-height:1.1}
+.gy-title{margin:8px 0 2px;font-size:14px;font-weight:700;letter-spacing:5px;color:var(--gy-teal)}
+.gy-sub{margin:0;font-size:12.5px;color:var(--gy-muted);letter-spacing:.5px}
+.gy-sep{height:1px;margin:16px auto 0;width:70%;
+  background:linear-gradient(90deg,transparent,var(--gy-gold),var(--gy-teal),transparent);opacity:.7}
+
+/* Uyari kutulari */
+.gy-alert{display:none;align-items:flex-start;gap:10px;margin-bottom:16px;padding:11px 14px;border-radius:12px;
+  font-size:13.5px;line-height:1.45}
+.gy-alert.show{display:flex;animation:gyIn .25s ease}
+.gy-alert svg{flex:0 0 auto;margin-top:1px}
+.gy-alert.error{background:rgba(255,93,108,.12);border:1px solid rgba(255,93,108,.5);
+  border-left:4px solid var(--gy-red);color:#ffd3d7}
+.gy-alert.success{background:rgba(25,230,208,.1);border:1px solid rgba(25,230,208,.45);
+  border-left:4px solid var(--gy-teal);color:#c5fbf4}
+@keyframes gyIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.gy-shake{animation:gyShake .4s}
+@keyframes gyShake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+
+/* Form */
+.gy-field{margin-bottom:16px}
+.gy-label{display:block;font-size:12.5px;color:var(--gy-muted);margin-bottom:6px;letter-spacing:.4px}
+.gy-input-wrap{position:relative}
+.gy-input-wrap>svg.ic{position:absolute;left:14px;top:50%;transform:translateY(-50%);
+  color:var(--gy-teal);opacity:.85;pointer-events:none}
+.gy-input{width:100%;height:48px;padding:0 46px 0 44px;border-radius:12px;font-size:15px;color:var(--gy-text);
+  background:rgba(3,14,20,.55);border:1px solid rgba(143,169,166,.28);outline:none;
+  transition:border-color .2s,box-shadow .2s,background .2s}
+.gy-input::placeholder{color:rgba(143,169,166,.7)}
+.gy-input:focus{border-color:var(--gy-teal);background:rgba(3,14,20,.7);
+  box-shadow:0 0 0 3px rgba(25,230,208,.15),0 0 18px rgba(25,230,208,.18)}
+.gy-eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;border-radius:9px;
+  background:transparent;color:var(--gy-muted);cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:color .2s,background .2s}
+.gy-eye:hover,.gy-eye:focus-visible{color:var(--gy-gold);background:rgba(232,194,106,.1);outline:none}
+.gy-eye .off{display:none}
+.gy-eye.on .off{display:block}.gy-eye.on .see{display:none}
+
+.gy-remember{display:flex;align-items:center;gap:10px;margin:4px 0 20px;cursor:pointer;user-select:none;
+  font-size:13.5px;color:#c4d7d4}
+.gy-remember input{position:absolute;opacity:0;pointer-events:none}
+.gy-box{width:19px;height:19px;border-radius:6px;border:1.5px solid rgba(25,230,208,.6);
+  background:rgba(3,14,20,.55);display:flex;align-items:center;justify-content:center;transition:all .2s}
+.gy-box svg{opacity:0;transform:scale(.6);transition:all .2s;color:#04141a}
+.gy-remember input:checked+.gy-box{background:var(--gy-teal);box-shadow:0 0 12px rgba(25,230,208,.55)}
+.gy-remember input:checked+.gy-box svg{opacity:1;transform:none}
+.gy-remember input:focus-visible+.gy-box{box-shadow:0 0 0 3px rgba(25,230,208,.3)}
+
+.gy-btn{width:100%;height:50px;border:0;border-radius:12px;cursor:pointer;font-size:15px;font-weight:700;letter-spacing:1.5px;
+  color:#032a2a;text-transform:uppercase;display:flex;align-items:center;justify-content:center;gap:10px;
+  background:linear-gradient(135deg,#5ff5e3,var(--gy-teal) 50%,var(--gy-teal-2));
+  box-shadow:0 8px 24px rgba(25,230,208,.35),inset 0 1px 0 rgba(255,255,255,.45);
+  transition:transform .15s,box-shadow .2s,filter .2s}
+.gy-btn:hover:not(:disabled){transform:translateY(-1px);filter:brightness(1.07);box-shadow:0 12px 30px rgba(25,230,208,.5)}
+.gy-btn:active:not(:disabled){transform:translateY(0)}
+.gy-btn:disabled{cursor:not-allowed;opacity:.75}
+.gy-spin{display:none;width:18px;height:18px;border-radius:50%;border:2.5px solid rgba(3,42,42,.3);
+  border-top-color:#032a2a;animation:gySpin .7s linear infinite}
+.gy-btn.loading .gy-spin{display:block}
+@keyframes gySpin{to{transform:rotate(360deg)}}
+
+/* Alt guvenlik seridi */
+.gy-secure{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:20px;padding-top:14px;
+  border-top:1px solid rgba(143,169,166,.18);font-size:12px;color:var(--gy-muted);letter-spacing:.3px}
+.gy-secure svg{color:var(--gy-teal)}
+.gy-secure b{color:#bfe9e2;font-weight:600}
+
+@media (max-width:480px){
+  .gy-card{padding:28px 20px 18px}
+  .gy-logo{font-size:38px;letter-spacing:7px}
+  .gy-moon{width:80px;height:80px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

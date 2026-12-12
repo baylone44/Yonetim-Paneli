@@ -1,0 +1,59 @@
+quest pazar_npc begin
+	state start begin
+		when 9006.take begin
+			local iid = item.get_id()
+			local vnum = item.get_vnum()
+			local cnt = item.get_count()
+			local s0 = item.get_socket(0)
+			local s1 = item.get_socket(1)
+			local s2 = item.get_socket(2)
+			local s3 = item.get_socket(3)
+			local s4 = item.get_socket(4)
+			local s5 = item.get_socket(5)
+			local iname = item.get_name()
+			say_title("Yaþlý Kadýn:")
+			say("")
+			say("Bu eþyayý Oyuncu Pazarý'na göndermek")
+			say("istiyor musun?")
+			say("")
+			say_item_vnum(vnum)
+			say("")
+			say_reward(iname)
+			say("")
+			local s = select("Evet, pazara gönder", "Vazgeç ")
+			if s != 1 then
+				return
+			end
+			item.select(iid)
+			if item.get_vnum() != vnum then
+				say_title("Yaþlý Kadýn:")
+				say("")
+				say("Eþya deðiþmiþ, iþlem iptal edildi.")
+				return
+			end
+			local pid = pc.get_player_id()
+			local q = "INSERT INTO player.pz_inbox (account_id, player_id, item_id, vnum, cnt, socket0, socket1, socket2, socket3, socket4, socket5, "
+			q = q .. "attrtype0, attrvalue0, attrtype1, attrvalue1, attrtype2, attrvalue2, attrtype3, attrvalue3, attrtype4, attrvalue4, attrtype5, attrvalue5, attrtype6, attrvalue6, created) "
+			q = q .. "SELECT p.account_id, i.owner_id, i.id, i.vnum, i.count, i.socket0, i.socket1, i.socket2, i.socket3, i.socket4, i.socket5, "
+			q = q .. "i.attrtype0, i.attrvalue0, i.attrtype1, i.attrvalue1, i.attrtype2, i.attrvalue2, i.attrtype3, i.attrvalue3, i.attrtype4, i.attrvalue4, i.attrtype5, i.attrvalue5, i.attrtype6, i.attrvalue6, NOW() "
+			q = q .. "FROM player.item i JOIN player.player p ON p.id = i.owner_id WHERE i.id = " .. iid .. " AND i.owner_id = " .. pid
+			q = q .. " AND i.window = 'INVENTORY' AND i.vnum = " .. vnum .. " AND i.count = " .. cnt
+			q = q .. " AND i.socket0 = " .. s0 .. " AND i.socket1 = " .. s1 .. " AND i.socket2 = " .. s2
+			q = q .. " AND i.socket3 = " .. s3 .. " AND i.socket4 = " .. s4 .. " AND i.socket5 = " .. s5
+			local affected, rows = mysql_direct_query(q)
+			say_title("Yaþlý Kadýn:")
+			say("")
+			if affected == 1 then
+				item.select(iid)
+				item.remove()
+				say("Eþyan Oyuncu Pazarý depona aktarýldý.")
+				say("Web sitesindeki pazar sayfasýndan")
+				say("fiyat belirleyip ilana koyabilirsin.")
+			else
+				say("Eþya þu an aktarýlamadý.")
+				say("Eþyayý yeni aldýysan veya deðiþtirdiysen")
+				say("bir dakika bekleyip tekrar dene.")
+			end
+		end
+	end
+end

@@ -1,0 +1,191 @@
+/* =====================================================================
+   KURUMSAL OYUN KOMUTA MERKEZI - genel tema katmani (acik + koyu)
+   Yalnizca gorunum: HTML yapisi, rotalar ve JS islevleri degismez.
+   tema-saas.css'ten SONRA yuklenir. Geri almak icin Header.php'deki
+   komuta-merkezi.css satirini kaldirmak yeterlidir.
+   ===================================================================== */
+
+/* ---------- renk anahtarlari ---------- */
+html body.panel-pro.saas{
+  --s-bg:#f8fafc; --s-card:#ffffff; --s-card2:#f3f6fa; --s-line:#e3e8ef; --s-line2:#d3dae4;
+  --s-tx:#475569; --s-strong:#0f172a; --s-mut:#6b7a90;
+  --s-ac:#4f46e5; --s-ac2:#4338ca; --s-ac-soft:rgba(79,70,229,.09); --s-ac-on:#ffffff;
+  --s-ok:#059669; --s-warn:#d97706; --s-bad:#dc2626; --s-violet:#7c3aed;
+  --s-side:#ffffff; --s-hov:#f1f5f9;
+  --s-sh:0 1px 2px rgba(15,23,42,.06),0 4px 14px rgba(15,23,42,.05);
+  --s-sh-lg:0 18px 40px rgba(15,23,42,.14);
+  --s-glow:none; --s-w:260px;
+  --s-font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --tblr-primary:#4f46e5; --tblr-primary-rgb:79,70,229; --tblr-body-bg:#f8fafc; --tblr-border-color:#e3e8ef;
+  --tblr-font-sans-serif:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ep-bg:var(--s-card); --ep-bg2:var(--s-card2); --ep-line:var(--s-line); --ep-text:var(--s-strong); --ep-mute:var(--s-mut);
+  --ep-accent:var(--s-ac); --ep-accent-soft:var(--s-ac-soft); --ep-ok:var(--s-ok); --ep-bad:var(--s-bad); --ep-warn:var(--s-warn); --ep-shadow:var(--s-sh);
+  --bio-bg:var(--s-card); --bio-bg2:var(--s-card2); --bio-bg3:var(--s-hov); --bio-line:var(--s-line); --bio-text:var(--s-strong); --bio-mute:var(--s-mut);
+  --bio-accent:var(--s-ac); --bio-accent-soft:var(--s-ac-soft); --bio-shadow:var(--s-sh);
+  --npc-surface:var(--s-card); --npc-surface2:var(--s-card2); --npc-surface3:var(--s-hov); --npc-border:var(--s-line); --npc-border2:var(--s-line2);
+  --npc-text:var(--s-strong); --npc-muted:var(--s-mut); --npc-accent:var(--s-ac); --npc-accent-bg:var(--s-ac-soft); --npc-accent-ring:rgba(79,70,229,.22); --npc-shadow:var(--s-sh);
+}
+html body.panel-pro.saas.theme-dark{
+  --s-bg:#0b0f19; --s-card:#111827; --s-card2:#0f1626; --s-line:rgba(255,255,255,.06); --s-line2:rgba(255,255,255,.11);
+  --s-tx:#9aa7bd; --s-strong:#f1f5f9; --s-mut:#718096;
+  --s-ac:#8b9bff; --s-ac2:#a5b1ff; --s-ac-soft:rgba(139,155,255,.13); --s-ac-on:#0b0f19;
+  --s-ok:#34d399; --s-warn:#fbbf24; --s-bad:#f87171; --s-violet:#a78bfa;
+  --s-side:#0d1321; --s-hov:rgba(255,255,255,.045);
+  --s-sh:inset 0 1px 0 rgba(255,255,255,.05),0 8px 24px rgba(0,0,0,.28);
+  --s-sh-lg:0 24px 60px rgba(0,0,0,.6);
+  --tblr-primary:#8b9bff; --tblr-primary-rgb:139,155,255; --tblr-body-bg:#0b0f19; --tblr-border-color:rgba(255,255,255,.06);
+  --npc-accent-ring:rgba(139,155,255,.3);
+}
+html body.saas .cc{
+  --cc-ink:var(--s-strong); --cc-muted:var(--s-mut); --cc-line:var(--s-line); --cc-card:var(--s-card); --cc-soft:var(--s-card2);
+  --cc-head:transparent; --cc-accent:var(--s-ac); --cc-accent-soft:var(--s-ac-soft);
+  --cc-ok:var(--s-ok); --cc-warn:var(--s-warn); --cc-bad:var(--s-bad); --cc-violet:var(--s-violet); --cc-shadow:var(--s-sh);
+  --cc-red:#ef5b5b; --cc-yellow:#e0a100; --cc-blue:#3b82f6;
+}
+html body.saas .gm{
+  --gm-ink:var(--s-strong); --gm-muted:var(--s-mut); --gm-line:var(--s-line); --gm-card:var(--s-card); --gm-soft:var(--s-card2);
+  --gm-soft2:var(--s-hov); --gm-head:transparent; --gm-accent:var(--s-ac); --gm-accent-soft:var(--s-ac-soft); --gm-shadow:var(--s-sh);
+}
+
+/* ---------- tipografi ve zemin ---------- */
+html body.panel-pro.saas{
+  font-family:var(--s-font)!important; font-feature-settings:"cv11","ss01"; -webkit-font-smoothing:antialiased;
+  background:var(--s-bg)!important; color:var(--s-tx)!important;
+}
+html body.panel-pro.saas.theme-dark{
+  background:radial-gradient(1100px 520px at 78% -8%,rgba(99,102,241,.10),transparent 62%),var(--s-bg)!important;
+  background-attachment:fixed!important;
+}
+html body.panel-pro.saas h1,html body.panel-pro.saas h2,html body.panel-pro.saas h3,html body.panel-pro.saas h4{letter-spacing:-.015em}
+html body.panel-pro.saas table,html body.panel-pro.saas .badge,html body.panel-pro.saas .cc-kpi-value{font-variant-numeric:tabular-nums}
+html body.panel-pro.saas .page-title{font-weight:700!important;letter-spacing:-.025em!important}
+html body.panel-pro.saas .page-pretitle{letter-spacing:.12em!important;font-weight:600!important}
+
+/* ---------- kartlar: cam kenarlik + ince ust isik ---------- */
+html body.panel-pro.saas .card,html body.panel-pro.saas .ek-card,html body.panel-pro.saas .md-card,html body.panel-pro.saas .sk-card,
+html body.panel-pro.saas .bas-card,html body.panel-pro.saas .pe-card,html body.panel-pro.saas .ep-card,html body.panel-pro.saas .cc-card,
+html body.panel-pro.saas .cc-kpi,html body.panel-pro.saas .cc-strip,html body.panel-pro.saas .gm-card,html body.panel-pro.saas .npc-bas-card,html body.panel-pro.saas .ye-card{
+  background:var(--s-card)!important; border:1px solid var(--s-line)!important; border-radius:16px!important; box-shadow:var(--s-sh)!important;
+}
+html body.panel-pro.saas .card-footer,html body.panel-pro.saas .cc-foot{background:transparent!important}
+html body.panel-pro.saas .btn{border-radius:10px!important;transition:background .15s,border-color .15s,color .15s,transform .15s,filter .15s}
+html body.panel-pro.saas .btn-primary{box-shadow:0 1px 2px rgba(15,23,42,.18),0 6px 16px -6px color-mix(in srgb,var(--s-ac) 55%,transparent)!important}
+html body.panel-pro.saas .form-control,html body.panel-pro.saas .form-select,html body.panel-pro.saas textarea{border-radius:10px!important}
+html body.panel-pro.saas.theme-dark .form-control,html body.panel-pro.saas.theme-dark .form-select,html body.panel-pro.saas.theme-dark textarea{background-color:#0d1424!important}
+html body.panel-pro.saas .table thead th{background:var(--s-card2)!important}
+html body.panel-pro.saas.theme-dark .dropdown-menu,html body.panel-pro.saas.theme-dark .modal-content{background:var(--s-card);border-color:var(--s-line2)!important}
+
+/* ---------- sol menu ---------- */
+html body.saas #navbar-menu{
+  background:var(--s-side)!important; border-right:1px solid var(--s-line); width:var(--s-w);
+  scrollbar-width:thin; scrollbar-color:var(--s-line2) transparent;
+}
+html body.saas .saas-brand{padding:20px 20px 16px;border-bottom:1px solid var(--s-line);margin-bottom:10px}
+html body.saas .saas-logo{background:linear-gradient(135deg,var(--s-ac),var(--s-violet));color:#fff;border-radius:11px;box-shadow:0 6px 16px -6px var(--s-ac)}
+html body.saas #navbar-menu .container-xl{padding:0 12px!important}
+html body.saas #navbar-menu .navbar-nav{gap:2px}
+html body.saas #navbar-menu .nav-link{
+  padding:10px 12px!important;border-radius:10px!important;font-size:.89rem;font-weight:500!important;color:var(--s-tx)!important;
+  position:relative;transition:background .18s,color .18s,padding-left .18s;
+}
+html body.saas #navbar-menu .nav-link:hover,html body.saas #navbar-menu .nav-link:focus{background:var(--s-hov)!important;color:var(--s-strong)!important}
+html body.saas #navbar-menu .nav-link .nav-link-icon{color:var(--s-mut);transition:color .18s}
+html body.saas #navbar-menu .nav-link:hover .nav-link-icon{color:var(--s-ac)}
+html body.saas #navbar-menu .nav-item.active>.nav-link{
+  background:var(--s-ac-soft)!important;color:var(--s-ac2)!important;font-weight:600!important;
+}
+html body.saas #navbar-menu .nav-item.active>.nav-link .nav-link-icon{color:var(--s-ac)}
+html body.saas #navbar-menu .nav-item.active>.nav-link:before{
+  content:"";position:absolute;left:-12px;top:9px;bottom:9px;width:3px;border-radius:0 3px 3px 0;background:var(--s-ac);
+}
+html body.saas #navbar-menu .dropdown-menu{margin:2px 0 8px 22px!important;border-left:1px solid var(--s-line2)!important}
+html body.saas #navbar-menu .dropdown-item{padding:7px 10px!important;border-radius:8px!important;font-size:.84rem;transition:background .15s,color .15s}
+html body.saas #navbar-menu .dropdown-item.active,html body.saas #navbar-menu .dropdown-item:active{background:var(--s-ac-soft)!important;color:var(--s-ac2)!important}
+
+/* ---------- ust cubuk ---------- */
+html body.saas header.navbar{
+  min-height:64px;background:color-mix(in srgb,var(--s-bg) 80%,transparent)!important;
+  backdrop-filter:saturate(1.4) blur(16px)!important;border-bottom:1px solid var(--s-line)!important;
+}
+html body.saas header.navbar .container-xl{padding:0 28px}
+html body.saas header.navbar .nav-link{border-radius:10px!important;transition:background .15s,color .15s}
+html body.saas header.navbar .nav-link:hover{background:var(--s-hov)!important;color:var(--s-strong)!important}
+html body.saas header.navbar .OyuncuAra .form-select,html body.saas header.navbar .OyuncuAra .form-control{height:38px;background:var(--s-card2)!important}
+html body.saas header.navbar .OyuncuAra{padding:0}
+html body.saas header.navbar .dropdown-menu{border-radius:14px!important}
+html body.saas header.navbar .avatar{box-shadow:0 0 0 2px var(--s-card),0 0 0 3px var(--s-line2)}
+html body.saas #psSaat{color:var(--s-strong)}
+
+/* ---------- AI Sistem Doktoru dugmesi (konum ve islev ayni) ---------- */
+html body.saas #sdBtn{background:linear-gradient(135deg,var(--s-ac),var(--s-violet))!important;color:#fff!important;box-shadow:0 10px 24px -10px var(--s-ac)!important}
+html body.saas #sdBtn:hover{filter:brightness(1.08)}
+
+/* ---------- Nasil kullanilir / Anlik calisir ---------- */
+html body.saas .nk-box{
+  background:var(--s-card)!important;border:1px solid var(--s-line)!important;border-left:1px solid var(--s-line)!important;
+  border-radius:14px!important;color:var(--s-tx)!important;box-shadow:none!important;
+}
+html body.saas .nk-head{padding:.75rem 1rem}
+html body.saas .nk-head .nk-ic{background:var(--s-ac-soft)!important;color:var(--s-ac)!important}
+html body.saas .nk-head .nk-t{color:var(--s-strong)}
+html body.saas .nk-body .nk-ip{background:var(--s-ac-soft)!important;border-radius:10px}
+html body.saas .nk-rozet.nk-anlik{background:color-mix(in srgb,var(--s-ok) 12%,transparent);color:var(--s-ok);border-color:color-mix(in srgb,var(--s-ok) 35%,transparent)}
+html body.saas .nk-rozet.nk-reboot{background:color-mix(in srgb,var(--s-warn) 12%,transparent);color:var(--s-warn);border-color:color-mix(in srgb,var(--s-warn) 35%,transparent)}
+
+/* ---------- ust cubuk: arama ortada, saat/bildirimler sagda sabit ---------- */
+html body.saas header.navbar .container-xl{ position:relative; }
+html body.saas header.navbar .container-xl > .navbar-nav.order-md-last{ margin-left:auto!important; flex:0 0 auto; }
+html body.saas header.navbar .OyuncuAra{ width:min(420px,100%); flex:0 1 420px; margin-left:auto; margin-right:auto; }
+@media (min-width:1200px){
+  html body.saas header.navbar .OyuncuAra{ position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:420px; margin:0; flex:none; z-index:1; }
+}
+@media (max-width:767.98px){ html body.saas header.navbar .OyuncuAra{ flex:1 1 auto; width:auto; } }
+
+/* ---------- sol menu: alt menuler ana menunun hemen ALTINDA acilir (akordeon) ---------- */
+@media (min-width:768px){
+  html body.saas #navbar-menu .dropdown-menu{
+    position:static!important; float:none; inset:auto!important; transform:none!important;
+    min-width:0!important; max-width:none; max-height:none!important; overflow:visible!important; width:auto!important;
+    margin:2px 0 6px 14px!important; padding:2px 0 2px 8px!important;
+    background:transparent!important; border:0!important; border-left:1px solid var(--s-line2)!important;
+    border-radius:0!important; box-shadow:none!important; animation:none;
+  }
+  html body.saas #navbar-menu .dropdown-menu .dropdown-menu{ margin:2px 0 4px 8px!important; }
+  html body.saas #navbar-menu .nav-item > .dropdown-menu{ max-height:none!important; overflow:visible!important; }
+  html body.saas #navbar-menu .dropdown-item{ color:var(--s-tx)!important; padding:8px 12px!important; border-radius:9px!important; }
+  html body.saas #navbar-menu .dropdown-item:hover{ background:var(--s-hov)!important; color:var(--s-strong)!important; }
+}
+@media (prefers-reduced-motion:reduce){ html body.saas #navbar-menu .dropdown-menu{ animation:none; } }
+
+/* alt menu ikonlari: tum baglantilarda gorunur, kucuk ve sakin renkli */
+html body.saas #navbar-menu .dropdown-item .nav-link-icon{ display:inline-flex!important; flex:0 0 auto; align-items:center; color:var(--s-mut); margin:0!important; }
+html body.saas #navbar-menu .dropdown-item .nav-link-icon svg,html body.saas #navbar-menu .dropdown-item .nav-link-icon .icon{ width:16px; height:16px; }
+html body.saas #navbar-menu .dropdown-item{ display:flex; align-items:center; gap:10px; }
+html body.saas #navbar-menu .dropdown-item:hover .nav-link-icon,html body.saas #navbar-menu .dropdown-item.active .nav-link-icon{ color:var(--s-ac); }
+
+/* ---------- sol menu: temiz ok isareti (eski kose seklindeki ok yerine) ---------- */
+html body.saas #navbar-menu .dropdown-toggle:after,
+html body.saas #navbar-menu .dropdown-toggle.show:after{
+  content:""!important; display:inline-block; flex:0 0 auto; width:7px!important; height:7px!important;
+  margin:0 4px 0 auto!important; vertical-align:middle;
+  border:0!important; border-right:1.8px solid currentColor!important; border-bottom:1.8px solid currentColor!important;
+  border-radius:1px; transform:rotate(45deg); opacity:.5; transition:transform .2s,opacity .2s;
+}
+html body.saas #navbar-menu .dropdown-toggle.show:after{ transform:rotate(225deg); opacity:.9; }
+html body.saas #navbar-menu .nav-link:hover:after{ opacity:.9; }
+@media (min-width:768px){
+  html body.saas #navbar-menu .dropdown-toggle:after,
+  html body.saas #navbar-menu .dropdown-toggle.show:after{ transform:rotate(-45deg); }
+  html body.saas #navbar-menu .dropdown-toggle.show:after{ opacity:1; color:var(--s-ac); }
+}
+
+/* Sol menu icindeki .navbar'da backdrop-filter, yuzen alt menuleri (position:fixed) kutuya hapsedip kesiyordu */
+html body.saas #navbar-menu .navbar,
+html body.panel-pro.saas #navbar-menu .navbar{ backdrop-filter:none!important; -webkit-backdrop-filter:none!important; filter:none!important; transform:none!important; }
+
+/* sol menu ikonlari biraz buyutuldu */
+html body.saas #navbar-menu .nav-link-icon .icon,
+html body.saas #navbar-menu .nav-link-icon svg{ width:23px!important; height:23px!important; }
+html body.saas #navbar-menu .nav-link{ gap:12px; }
+html body.saas #navbar-menu .dropdown-item .nav-link-icon svg,
+html body.saas #navbar-menu .dropdown-item .nav-link-icon .icon{ width:19px!important; height:19px!important; }

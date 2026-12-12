@@ -1,0 +1,14 @@
+BAKIM KOMUTA MERKEZI - OYUNCU SITESI KURULUMU
+=============================================
+1) bakim_config.php, bakim_lib.php, bakim_guard.php, bakim.php dosyalarini sitenin ana dizinine
+   (index.php'nin bulundugu klasore) kopyalayin.
+2) bakim_config.php icinde:
+     BAKIM_PANEL_URL  -> panel adresiniz + /BakimApi/Durum   (panel > Bakim > "Durum adresi")
+     BAKIM_SITE_KEY   -> panel > Bakim > "Site anahtari"
+3) Sitenin index.php (ve her sayfa girisi) en basina su satiri ekleyin:
+     <?php require __DIR__ . '/bakim_guard.php';
+   Bakim aciksa beyaz listede olmayan ziyaretciler HTTP 503 ile bakim ekranini gorur;
+   bakim kapaninca site kendiliginden normale doner.
+4) Onizleme: https://siteniz/bakim.php?onizleme=1  (bakim kapaliyken de tasarimi gosterir).
+Panel ayrica Hira site veritabanindaki settings tablosuna bakim_aktif, bakim_mesaj, bakim_sebep,
+bakim_bitis (unix), bakim_ilerleme, bakim_discord, bakim_sosyal anahtarlarini yazar.

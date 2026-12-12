@@ -1,0 +1,241 @@
+/* Oyuncu & Karakter Yonetim Merkezi - panel temasi (acik/koyu) ile uyumlu */
+.opy{
+  --opy-card:#ffffff;--opy-soft:#f3f8fa;--opy-bd:#d7e3e9;--opy-tx:#101828;--opy-mut:#667085;
+  --opy-acc:#0e7490;--opy-acc-2:#b45309;--opy-ok:#12b76a;--opy-bad:#f04438;--opy-warn:#f79009;--opy-gold:#d4a017;
+  --opy-shadow:0 10px 30px rgba(16,24,40,.07);
+}
+body.theme-dark .opy{
+  --opy-card:#0f1722;--opy-soft:#131d2a;--opy-bd:#1f2a37;--opy-tx:#f2f4f7;--opy-mut:#98a2b3;
+  --opy-acc:#22d3ee;--opy-acc-2:#f59e0b;--opy-shadow:0 10px 30px rgba(0,0,0,.35);
+}
+.opy .opy-card{background:var(--opy-card);border:1px solid var(--opy-bd);border-radius:16px;box-shadow:var(--opy-shadow);color:var(--opy-tx)}
+.opy .opy-muted{color:var(--opy-mut)}
+
+/* ---------- Ust baslik karti ---------- */
+.opy-hero{position:relative;overflow:hidden;padding:22px 24px}
+.opy-hero:before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:linear-gradient(90deg,var(--opy-acc),var(--opy-acc-2),var(--opy-acc))}
+.opy-hero-main{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.opy-avatar{width:68px;height:68px;border-radius:18px;display:flex;align-items:center;justify-content:center;flex:none;
+  background:linear-gradient(135deg,var(--opy-acc),#164e63);color:#fff;box-shadow:0 8px 22px rgba(14,116,144,.35);position:relative}
+.opy-avatar .op-sinif{width:34px;height:34px}
+.opy-avatar .op-yuz{width:54px !important;height:54px !important;border-radius:14px !important;box-shadow:0 0 0 2px rgba(255,255,255,.85) !important}
+.opy-avatar .op-ikon>span{right:auto !important;bottom:auto !important;left:-9px;top:-9px;width:22px !important;height:22px !important}
+.opy-avatar .op-ikon>span svg{width:16px;height:16px}
+.opy-avatar .opy-lv{position:absolute;right:-8px;bottom:-8px;background:var(--opy-acc-2);color:#fff;font-size:.72rem;font-weight:800;
+  border-radius:10px;padding:2px 7px;border:2px solid var(--opy-card)}
+.opy-title{font-size:1.55rem;font-weight:800;letter-spacing:-.03em;margin:0;line-height:1.15;color:var(--opy-tx)}
+.opy-title small{font-weight:600;color:var(--opy-mut);font-size:.9rem}
+.opy-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.opy-b{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 11px;font-size:.78rem;font-weight:700;border:1px solid transparent}
+.opy-b.on{background:rgba(18,183,106,.14);color:#039855;border-color:rgba(18,183,106,.35)}
+.opy-b.off{background:rgba(152,162,179,.16);color:var(--opy-mut);border-color:rgba(152,162,179,.3)}
+.opy-b.vip{background:linear-gradient(135deg,#fde68a,#f59e0b);color:#5b3a00;border-color:#d4a017}
+.opy-b.ban{background:rgba(240,68,56,.13);color:#d92d20;border-color:rgba(240,68,56,.35)}
+.opy-b.mute{background:rgba(247,144,9,.14);color:#b54708;border-color:rgba(247,144,9,.4)}
+.opy-b.info{background:rgba(14,116,144,.12);color:var(--opy-acc);border-color:rgba(14,116,144,.3)}
+body.theme-dark .opy-b.on{color:#32d583}
+body.theme-dark .opy-b.ban{color:#fda29b}
+body.theme-dark .opy-b.mute{color:#fec84b}
+.opy-dot{width:8px;height:8px;border-radius:50%;background:currentColor;display:inline-block}
+.opy-b.on .opy-dot{box-shadow:0 0 0 0 rgba(18,183,106,.6);animation:opyPulse 1.8s infinite}
+@keyframes opyPulse{0%{box-shadow:0 0 0 0 rgba(18,183,106,.55)}70%{box-shadow:0 0 0 8px rgba(18,183,106,0)}100%{box-shadow:0 0 0 0 rgba(18,183,106,0)}}
+.opy-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.opy-chip{display:inline-flex;align-items:center;gap:8px;background:var(--opy-soft);border:1px solid var(--opy-bd);border-radius:12px;padding:7px 12px;font-size:.84rem;color:var(--opy-tx)}
+.opy-chip b{color:var(--opy-mut);font-weight:600;font-size:.72rem;text-transform:uppercase;letter-spacing:.08em}
+.opy-chip code{background:none;color:inherit;padding:0;font-size:.86rem}
+.opy-chip .opy-copy{border:0;background:none;color:var(--opy-acc);cursor:pointer;padding:0 2px;line-height:1}
+.opy-actions{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+
+/* ---------- Istatistik kartlari ---------- */
+.opy-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:16px 0}
+.opy-stat{padding:16px 18px;display:flex;gap:14px;align-items:center}
+.opy-stat .ic{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex:none;font-weight:800;font-size:.8rem;color:#fff}
+.opy-stat .ic.ep{background:linear-gradient(135deg,#06b6d4,#0e7490)}
+.opy-stat .ic.em{background:linear-gradient(135deg,#f59e0b,#b45309)}
+.opy-stat .ic.yang{background:linear-gradient(135deg,#eab308,#a16207)}
+.opy-stat .ic.kar{background:linear-gradient(135deg,#8b5cf6,#5b21b6)}
+.opy-stat .ic.pazar{background:linear-gradient(135deg,#10b981,#047857)}
+.opy-stat .lb{font-size:.72rem;text-transform:uppercase;letter-spacing:.09em;color:var(--opy-mut);font-weight:700}
+.opy-stat .vl{font-size:1.45rem;font-weight:800;letter-spacing:-.03em;line-height:1.1;color:var(--opy-tx)}
+
+/* ---------- Genel bolum / form ---------- */
+.opy-sec{padding:18px 20px}
+.opy-sec h4{font-size:.95rem;font-weight:800;margin:0 0 14px;display:flex;align-items:center;gap:8px;color:var(--opy-tx)}
+.opy-sec h4 .icon{color:var(--opy-acc)}
+.opy-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;border-bottom:1px dashed var(--opy-bd)}
+.opy-row:last-child{border-bottom:0}
+.opy-row>span:first-child{color:var(--opy-mut);font-size:.84rem;font-weight:600;white-space:nowrap}
+.opy-row form{display:flex;gap:6px;flex:1;max-width:340px;justify-content:flex-end}
+.opy .form-control,.opy .form-select{background-color:var(--opy-soft);color:var(--opy-tx);border-color:var(--opy-bd)}
+.opy .btn-opy-soft{background:var(--opy-soft);border:1px solid var(--opy-bd);color:var(--opy-tx)}
+.opy .btn-opy-soft:hover{border-color:var(--opy-acc);color:var(--opy-acc)}
+
+.opy-quick{display:grid;gap:10px}
+.opy-quick .qrow{display:grid;grid-template-columns:90px 1fr 1fr auto;gap:8px;align-items:center}
+.opy-seg{display:inline-flex;border:1px solid var(--opy-bd);border-radius:10px;overflow:hidden}
+.opy-seg label{margin:0;padding:6px 12px;font-size:.82rem;font-weight:700;cursor:pointer;color:var(--opy-mut);background:var(--opy-soft)}
+.opy-seg input{display:none}
+.opy-seg input:checked+span{color:#fff}
+.opy-seg label:has(input:checked){background:var(--opy-acc);color:#fff}
+.opy-kod{font-family:ui-monospace,Consolas,monospace;font-size:1.25rem;font-weight:800;letter-spacing:.25em;color:var(--opy-acc-2)}
+
+/* ---------- Sekmeler ---------- */
+.opy-tabs.nav-tabs{border:0!important;gap:6px;flex-wrap:wrap;padding:6px;background:var(--opy-soft);border-radius:14px;margin-bottom:14px}
+.opy-tabs .nav-link{border:0!important;border-radius:10px!important;display:flex;align-items:center;gap:8px;padding:9px 14px;font-weight:700;font-size:.86rem;color:var(--opy-mut)!important;background:transparent}
+.opy-tabs .nav-link .icon{width:18px;height:18px}
+.opy-tabs .nav-link:hover{color:var(--opy-acc)!important;background:rgba(14,116,144,.08)}
+.opy-tabs .nav-link.active{background:var(--opy-card)!important;color:var(--opy-acc)!important;box-shadow:0 2px 10px rgba(16,24,40,.12)}
+.opy-tabs .rozet{min-width:22px;text-align:center;border-radius:999px;padding:1px 7px;font-size:.7rem;font-weight:800;background:var(--opy-acc);color:#fff}
+.opy-tabs .rozet.z{background:rgba(152,162,179,.35);color:var(--opy-mut)}
+body.theme-dark .opy-tabs .rozet{color:#04222b}
+
+/* ---------- Tablolar ---------- */
+.opy .table{color:var(--opy-tx);--tblr-table-bg:transparent}
+.opy .table thead th{font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--opy-mut);background:var(--opy-soft);border-bottom:1px solid var(--opy-bd)}
+.opy .table td{border-color:var(--opy-bd);vertical-align:middle}
+.opy .table tbody tr:hover td{background:rgba(14,116,144,.05)}
+.opy-empty{text-align:center;padding:34px 10px;color:var(--opy-mut);font-weight:600}
+.opy-kar-link{display:flex;align-items:center;gap:10px;color:var(--opy-tx);text-decoration:none;font-weight:700}
+.opy-kar-link:hover{color:var(--opy-acc)}
+.opy-kar-link .ik{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:rgba(14,116,144,.12);color:var(--opy-acc)}
+.opy-kar-link .ik .icon{width:18px;height:18px}
+
+/* ---------- Oyun ici envanter ---------- */
+.opy-inv-wrap{display:flex;gap:22px;flex-wrap:wrap;align-items:flex-start}
+.opy-panel{background:linear-gradient(180deg,#2b2218,#1a140d);border:2px solid #6b5230;border-radius:12px;padding:12px;box-shadow:inset 0 0 0 1px #0008,0 10px 24px rgba(0,0,0,.35)}
+.opy-panel h6{margin:0 0 10px;color:#e6c77a;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:800;text-align:center}
+.opy-doll{display:grid;gap:2px;justify-content:center}
+.opy-doll-ekip{grid-template-columns:repeat(4,38px);grid-template-rows:repeat(5,38px);
+  grid-template-areas:"silah kask kolye kalkan" "silah govde kupe kalkan" "silah govde bilezik kemer" "yuzuk1 ayakkabi yuzuk2 ." "unique1 unique2 . ."}
+.opy-doll-kostum{grid-template-columns:repeat(3,38px);grid-template-rows:repeat(3,38px);
+  grid-template-areas:"ksash ksac ksilah" "kbinek kgovde evcil" ". kgovde ."}
+.opy-yang{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:8px;padding:4px 8px;background:#0b0805;border:1px solid #4a3a22;border-radius:3px;color:#f3e3b0;font-weight:800;font-size:.82rem}
+.opy-yang .coin{color:#f0b429;font-size:1rem;line-height:1}
+.opy-slot{position:relative;background:#0b0805;border:1px solid #4a3a22;border-radius:3px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;overflow:visible}
+.opy-slot .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#5f4d2f;font-size:.55rem;text-transform:uppercase;letter-spacing:.04em;text-align:center;line-height:1.05;pointer-events:none;padding:2px}
+.opy-slot.has{border-color:#8a6d3b;background:radial-gradient(circle at 50% 40%,#2a2216,#0b0805)}
+.opy-slot img{max-width:100%;max-height:100%;image-rendering:auto;display:block}
+.opy-slot .ct{position:absolute;right:1px;bottom:0;font-size:.62rem;font-weight:800;color:#fff;text-shadow:0 0 3px #000,0 0 3px #000}
+.opy-slot.efs:after{content:"";position:absolute;left:0;top:0;width:6px;height:6px;border-radius:50%;background:#7dd3fc;box-shadow:0 0 6px #7dd3fc}
+.opy-grid{display:grid;grid-template-columns:repeat(5,38px);grid-auto-rows:38px;gap:2px;justify-content:center}
+.opy-grid .opy-slot.has{z-index:2}
+.opy-pg{display:flex;gap:6px;justify-content:center;margin-bottom:10px}
+.opy-pg button{background:#0b0805;border:1px solid #4a3a22;color:#c9b48a;border-radius:6px;padding:3px 12px;font-size:.78rem;font-weight:700;cursor:pointer}
+.opy-pg button.on{background:#6b5230;color:#fff}
+.opy-tiles{display:grid;grid-template-columns:repeat(auto-fill,38px);gap:2px;max-width:420px}
+.opy-win-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.opy-win-tabs button{border:1px solid var(--opy-bd);background:var(--opy-soft);color:var(--opy-tx);border-radius:999px;padding:4px 12px;font-size:.78rem;font-weight:700;cursor:pointer}
+.opy-win-tabs button.on{background:var(--opy-acc);border-color:var(--opy-acc);color:#fff}
+body.theme-dark .opy-win-tabs button.on{color:#04222b}
+.opy-win-tabs .n{opacity:.75;margin-left:4px}
+.opy-diger{display:flex;flex-direction:column;gap:6px;min-width:220px}
+.opy-diger .opy-slot{width:38px;height:38px}
+.opy-diger .row-i{display:flex;gap:8px;align-items:center;color:#d6c7a3;font-size:.78rem}
+
+/* ---------- Tooltip (oyun ici gorunum) ---------- */
+#opyTip{position:fixed;z-index:20000;display:none;pointer-events:none;max-width:320px;min-width:190px;
+  background:rgba(12,9,5,.97);border:1px solid #9a7b3f;border-radius:4px;padding:8px 11px;color:#e8e0c8;font-size:.82rem;line-height:1.45;
+  box-shadow:0 10px 28px rgba(0,0,0,.6)}
+#opyTip .ot-baslik{color:#ffe08a;font-weight:800;font-size:.92rem;border-bottom:1px solid #4a3a22;padding-bottom:4px;margin-bottom:5px}
+#opyTip .ot-adet{color:#fff;font-weight:700}
+#opyTip .ot-limit{color:#d9d9d9}
+#opyTip .ot-temel{color:#ffffff}
+#opyTip .ot-bonus{color:#e8e0c8}
+#opyTip .ot-efsun{color:#8fd3ff}
+#opyTip .ot-nadir{color:#ffb454}
+#opyTip .ot-tas{color:#d0a8ff}
+#opyTip .ot-sure{color:#ff9a8a}
+#opyTip .ot-alt{margin-top:6px;padding-top:4px;border-top:1px solid #3a2e1a;color:#8a7a58;font-size:.7rem}
+
+/* ---------- Hizli mudahale ---------- */
+.opy-tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.opy-tool{padding:16px 18px}
+.opy-tool h5{font-size:.88rem;font-weight:800;margin:0 0 10px;display:flex;gap:8px;align-items:center;color:var(--opy-tx)}
+.opy-tool .hint{font-size:.76rem;color:var(--opy-mut);margin-top:6px}
+.opy-btnrow{display:flex;flex-wrap:wrap;gap:8px}
+.opy-risk{border-left:3px solid var(--opy-bad)}
+
+/* ---------- Yan hesaplar / ban gecmisi ---------- */
+.opy-pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:.7rem;font-weight:800;background:rgba(14,116,144,.14);color:var(--opy-acc);margin-right:4px}
+.opy-pill.warn{background:rgba(247,144,9,.16);color:#b54708}
+.opy-pill.bad{background:rgba(240,68,56,.14);color:#d92d20}
+.opy-pill.ok{background:rgba(18,183,106,.14);color:#039855}
+
+@media (max-width:768px){
+  .opy-actions{margin-left:0}
+  .opy-quick .qrow{grid-template-columns:1fr 1fr}
+  .opy-row{flex-direction:column;align-items:stretch}
+  .opy-row form{max-width:none}
+}
+.opy-slot.dim{opacity:.16;filter:grayscale(1)}
+
+/* ---------- Oyun zemin gorselleri uzerinde ekipman/kostum ---------- */
+.opy-oyunbg{position:relative;background-size:100% 100%;background-repeat:no-repeat;border-radius:4px;box-shadow:0 0 0 2px #6b5230}
+.opy-os{position:absolute;display:flex;align-items:center;justify-content:center}
+.opy-os img{max-width:100%;max-height:100%;display:block}
+.opy-os .ct{position:absolute;right:1px;bottom:0;font-size:.62rem;font-weight:800;color:#fff;text-shadow:0 0 3px #000,0 0 3px #000}
+.opy-os.efs:after{content:"";position:absolute;left:0;top:0;width:6px;height:6px;border-radius:50%;background:#7dd3fc;box-shadow:0 0 6px #7dd3fc}
+/* canta izgarasi: oyundaki sekizgen, koyu hucreler */
+.opy-grid .opy-slot{background:#050403;border:1px solid #5c4a2c;border-radius:0}
+.opy-grid .opy-slot:not(.has){clip-path:polygon(18% 0,82% 0,100% 18%,100% 82%,82% 100%,18% 100%,0 82%,0 18%)}
+.opy-grid .opy-slot.has{background:radial-gradient(circle at 50% 40%,#17120a,#050403);border-color:#8a6d3b;border-radius:5px}
+.opy-grid{grid-template-columns:repeat(5,40px);grid-auto-rows:40px;gap:2px}
+.opy-pg button{min-width:44px}
+
+/* ---------- Oyunun kendi arayuz gorselleri (windows.dds / public.dds'den kesildi) ---------- */
+.opy-grid .opy-slot,.opy-grid .opy-slot:not(.has),.opy-grid .opy-slot.has{background:url(../img/oyun/slot_base.png) center/100% 100% no-repeat !important;border:0 !important;clip-path:none !important;border-radius:0 !important}
+.opy-grid{grid-template-columns:repeat(5,40px) !important;grid-auto-rows:40px !important;gap:0 !important}
+.opy-pg{gap:2px}
+.opy-pg button{width:55px;height:27px;min-width:0;padding:0 !important;border:0 !important;border-radius:0 !important;background:url(../img/oyun/tab_01.png) center/100% 100% no-repeat !important;color:#c9b48a !important;font-weight:800;font-size:.8rem;image-rendering:auto}
+.opy-pg button:hover{background-image:url(../img/oyun/tab_02.png) !important;color:#fff !important}
+.opy-pg button.on{background-image:url(../img/oyun/tab_03.png) !important;color:#fff !important}
+.opy-yang{background:url(../img/oyun/gold_slot.png) center/100% 100% no-repeat !important;border:0 !important;border-radius:0 !important;height:25px;padding:0 8px !important;justify-content:flex-end;position:relative}
+.opy-yang .coin{position:absolute;left:4px;top:4px;width:16px;height:16px;background:url(../img/oyun/money_icon.png) center/contain no-repeat;font-size:0}
+.opy-yang .vl{font-size:.78rem}
+
+/* oyundaki gibi: izgara -> sayfa sekmeleri -> yuvarlak pencere dugmeleri */
+.opy-canta-panel .opy-pg{margin-top:8px;justify-content:center}
+.opy-canta-panel .opy-win-tabs{justify-content:center;gap:6px;margin:10px 0}
+.opy-canta-panel .opy-win-tabs button{width:36px;height:36px;padding:0;border-radius:50%;border:2px solid #6b5a3a;background:radial-gradient(circle at 35% 30%,#4a4034,#14100c);font-size:1rem;line-height:1;color:#e8d9b0}
+.opy-canta-panel .opy-win-tabs button.on{border-color:#e8c46a;background:radial-gradient(circle at 35% 30%,#6b5a3a,#1c150d);color:#fff}
+.opy-canta-panel .opy-yang{margin-top:6px}
+
+/* pencere dugmeleri: oyunun special_storage gorselleri */
+.opy-canta-panel .opy-win-tabs button{width:auto;height:auto;border:0;border-radius:0;background:none !important;padding:0;box-shadow:none}
+.opy-canta-panel .opy-win-tabs button.on{background:none !important}
+.opy-win-tabs .wb{display:block;width:34px;height:32px;background-repeat:no-repeat;background-size:100% 100%}
+.opy-win-tabs .wb-normal{width:47px;height:29px;background-image:url(../img/oyun/btn_normal_1.png)}
+.opy-win-tabs .wb-refine{background-image:url(../img/oyun/btn_refine_1.png)}
+.opy-win-tabs .wb-book{background-image:url(../img/oyun/btn_book_1.png)}
+.opy-win-tabs .wb-stone{background-image:url(../img/oyun/btn_stone_1.png)}
+.opy-win-tabs .wb-chest{background-image:url(../img/oyun/btn_chest_1.png)}
+.opy-win-tabs .wb-efsun{width:38px;height:39px;background-image:url(../img/oyun/btn_efsun_1.png)}
+.opy-win-tabs button:hover .wb-refine{background-image:url(../img/oyun/btn_refine_2.png)}
+.opy-win-tabs button:hover .wb-book{background-image:url(../img/oyun/btn_book_2.png)}
+.opy-win-tabs button:hover .wb-stone{background-image:url(../img/oyun/btn_stone_2.png)}
+.opy-win-tabs button:hover .wb-chest{background-image:url(../img/oyun/btn_chest_2.png)}
+.opy-win-tabs button:hover .wb-efsun{background-image:url(../img/oyun/btn_efsun_2.png)}
+.opy-win-tabs button.on .wb-refine{background-image:url(../img/oyun/btn_refine_3.png)}
+.opy-win-tabs button.on .wb-book{background-image:url(../img/oyun/btn_book_3.png)}
+.opy-win-tabs button.on .wb-stone{background-image:url(../img/oyun/btn_stone_3.png)}
+.opy-win-tabs button.on .wb-chest{background-image:url(../img/oyun/btn_chest_3.png)}
+.opy-win-tabs button.on .wb-efsun{background-image:url(../img/oyun/btn_efsun_3.png)}
+.opy-win-tabs button:hover .wb-normal,.opy-win-tabs button.on .wb-normal{filter:brightness(1.35)}
+.opy-win-tabs button:not(.on) .wb{opacity:.85}
+.opy-canta-panel{width:176px;padding:10px 8px;box-sizing:content-box}
+.opy-canta-panel{width:224px}
+.opy-canta-panel .opy-canta{display:flex;justify-content:center}
+.opy-canta-panel .opy-win-tabs{gap:2px;align-items:flex-end;flex-wrap:nowrap}
+.opy-canta-panel .opy-yang{width:200px;margin-left:auto;margin-right:auto}
+/* Canta dugmesi: kullanicinin verdigi gorsel */
+.opy-win-tabs .wb-normal{width:34px;height:32px;background-image:url(../img/oyun/btn_canta.png)}
+.opy-win-tabs button:hover .wb-normal,.opy-win-tabs button.on .wb-normal{filter:brightness(1.25)}
+.opy-win-tabs button .wb-refine,.opy-win-tabs button:hover .wb-refine,.opy-win-tabs button.on .wb-refine{background-image:url(../img/oyun/btn_refine_1.png)}
+.opy-win-tabs button .wb-book,.opy-win-tabs button:hover .wb-book,.opy-win-tabs button.on .wb-book{background-image:url(../img/oyun/btn_book_1.png)}
+.opy-win-tabs button .wb-stone,.opy-win-tabs button:hover .wb-stone,.opy-win-tabs button.on .wb-stone{background-image:url(../img/oyun/btn_stone_1.png)}
+.opy-win-tabs button .wb-chest,.opy-win-tabs button:hover .wb-chest,.opy-win-tabs button.on .wb-chest{background-image:url(../img/oyun/btn_chest_1.png)}
+.opy-win-tabs button .wb-efsun,.opy-win-tabs button:hover .wb-efsun,.opy-win-tabs button.on .wb-efsun{background-image:url(../img/oyun/btn_efsun_1.png)}
+/* Diger 5 dugme: kullanicinin verdigi serit gorselinden */
+.opy-win-tabs .wb-efsun{width:34px;height:32px}
+.opy-win-tabs button:hover .wb,.opy-win-tabs button.on .wb{filter:brightness(1.3)}
+.opy-win-tabs button.on .wb{outline:1px solid #e8c46a;border-radius:50%}

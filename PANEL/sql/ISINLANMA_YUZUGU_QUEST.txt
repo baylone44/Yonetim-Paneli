@@ -1,0 +1,24 @@
+Isinlanma Yuzugu quest kurulumu (FreeBSD)
+========================================
+
+1) Panelden "Quest Indir" ile isinlanma_yuzugu.quest al.
+
+2) Quest klasorune kopyala (yol sunucuna gore degisir), ornek:
+   /usr/home/game/share/locale/turkey/quest/isinlanma_yuzugu.quest
+   veya
+   /usr/game/share/locale/turkey/quest/isinlanma_yuzugu.quest
+
+3) Derle:
+   cd /usr/home/game/share/locale/turkey/quest
+   ./qc isinlanma_yuzugu.quest
+   # veya make / make.sh
+
+4) Oyunda:
+   /reload q
+   # veya channel restart
+
+5) Item vnum varsayilan: 70058
+   Panelden degistirdiysen quest'i yeniden indir + qc + reload q
+
+Not: X/Y degerleri pc.warp(x,y) icin absolute koordinat olmali.
+     Ornek: /warp ile gordugun degerler veya x*100, y*100 formati.

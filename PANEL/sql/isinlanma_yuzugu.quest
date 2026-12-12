@@ -1,0 +1,94 @@
+quest isinlanma_yuzugu begin
+  state start begin
+    when 76042.use begin
+      if pc.is_busy() then
+        say("Acik pencereleri kapat.")
+        return
+      end
+      say_title("Isinlanma Yuzugu")
+      say("Nereye isinlanmak istersin?")
+      local s = select("Koyler", "Diger", "Kapat")
+      if s == 1 then
+        say("Birini sec")
+        local ss = select("K.Bayrak 1.Koy", "K.Bayrak 2.Koy", "S.Bayrak 1.Koy", "S.Bayrak 2.Koy", "M.Bayrak 1.Koy", "M.Bayrak 2.Koy", "Vazgec")
+      if ss == 1 then
+        if pc.get_level() < 1 or pc.get_level() > 99 then
+          say("Seviye uygun degil (1-99)")
+          return
+        end
+        say("K.Bayrak 1.Koy bolgesine isinlaniyorsun.")
+        wait()
+        pc.warp(469300, 964200)
+        return
+      end
+      if ss == 2 then
+        if pc.get_level() < 1 or pc.get_level() > 99 then
+          say("Seviye uygun degil (1-99)")
+          return
+        end
+        say("K.Bayrak 2.Koy bolgesine isinlaniyorsun.")
+        wait()
+        pc.warp(360800, 877600)
+        return
+      end
+      if ss == 3 then
+        if pc.get_level() < 1 or pc.get_level() > 99 then
+          say("Seviye uygun degil (1-99)")
+          return
+        end
+        say("S.Bayrak 1.Koy bolgesine isinlaniyorsun.")
+        wait()
+        pc.warp(55700, 157900)
+        return
+      end
+      if ss == 4 then
+        if pc.get_level() < 1 or pc.get_level() > 99 then
+          say("Seviye uygun degil (1-99)")
+          return
+        end
+        say("S.Bayrak 2.Koy bolgesine isinlaniyorsun.")
+        wait()
+        pc.warp(138500, 234900)
+        return
+      end
+      if ss == 5 then
+        if pc.get_level() < 1 or pc.get_level() > 99 then
+          say("Seviye uygun degil (1-99)")
+          return
+        end
+        say("M.Bayrak 1.Koy bolgesine isinlaniyorsun.")
+        wait()
+        pc.warp(969600, 278400)
+        return
+      end
+      if ss == 6 then
+        if pc.get_level() < 1 or pc.get_level() > 99 then
+          say("Seviye uygun degil (1-99)")
+          return
+        end
+        say("M.Bayrak 2.Koy bolgesine isinlaniyorsun.")
+        wait()
+        pc.warp(873100, 242600)
+        return
+      end
+        return
+      end
+      if s == 2 then
+        say("Birini sec")
+        local ss = select("savas", "Vazgec")
+      if ss == 1 then
+        if pc.get_level() < 1 or pc.get_level() > 99 then
+          say("Seviye uygun degil (1-99)")
+          return
+        end
+        say("savas bolgesine isinlaniyorsun.")
+        wait()
+        pc.warp(433, 697)
+        return
+      end
+        return
+      end
+      if s == 3 then return end
+    end
+  end
+end

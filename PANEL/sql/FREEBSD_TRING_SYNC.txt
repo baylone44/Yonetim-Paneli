@@ -1,0 +1,23 @@
+panel_tring_sync.py — anlik yansima
+=================================
+
+1) Dosyayi FreeBSD'ye kopyala:
+   /usr/main/panel_tring_sync.py
+
+2) MySQL bilgilerini ayarla (oyun DB):
+   export TRING_DB_HOST=127.0.0.1
+   export TRING_DB_USER=DB_KULLANICI
+   export TRING_DB_PASS=DB_SIFRE
+   export TRING_DB_NAME=player
+   export TRING_QROOT=/usr/main/srv1/share/locale/germany/quest
+
+3) Calistir (arkaplanda):
+   nohup python3 /usr/main/panel_tring_sync.py >/tmp/tring_sync.log 2>&1 &
+
+4) Panelde kategori/hedef degistir — 4 sn icinde tring.lua + qc otomatik.
+
+5) Ilk sefer /reload q yeterli. Sonraki degisikliklerde qc yenilenir;
+   bazi corelarda yeni item kullanimi yeter, olmazsa tekrar /reload q.
+
+Not: pymysql veya MySQLdb gerekir:
+   pkg install -y py39-pymysql   (surum farkedebilir)

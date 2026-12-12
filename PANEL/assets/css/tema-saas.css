@@ -1,0 +1,290 @@
+/* =====================================================================
+   TEMA: Clean Modern SaaS Pro  (Konsept 3)  — açık + koyu mod
+   Sadece görünümü değiştirir; HTML yapısı, rotalar, JS işlevleri aynıdır.
+   Koyu mod: panelin mevcut body.theme-dark anahtarı (KaranlikTema/Ac|Kapat).
+   Geri almak için Header.php'deki tema-saas.css satırını ve body'deki "saas"
+   sınıfını kaldırmak yeterlidir.
+   ===================================================================== */
+
+/* ---------- 1) Renk anahtarları ---------- */
+html body.panel-pro.saas{
+  --s-bg:#fafafb; --s-card:#ffffff; --s-card2:#f6f7fa; --s-line:#e7e9ef; --s-line2:#d9dce5;
+  --s-tx:#4b5565; --s-strong:#0f1729; --s-mut:#7b8494;
+  --s-ac:#5b5bd6; --s-ac2:#4646c6; --s-ac-soft:#eef0ff; --s-ac-on:#ffffff;
+  --s-ok:#12a46b; --s-warn:#d98a0b; --s-bad:#dc3d4b;
+  --s-side:#ffffff; --s-hov:#f5f6fa;
+  --s-sh:0 1px 2px rgba(16,24,40,.05); --s-sh-lg:0 12px 32px rgba(16,24,40,.12);
+  --s-w:256px;
+
+  /* Tabler */
+  --tblr-primary:#5b5bd6; --tblr-primary-rgb:91,91,214; --tblr-link-color:#4646c6; --tblr-link-hover-color:#3535a8;
+  --tblr-body-bg:#fafafb; --tblr-body-color:#4b5565; --tblr-border-color:#e7e9ef; --tblr-border-radius:10px;
+  --tblr-font-sans-serif:"Inter","Segoe UI",system-ui,sans-serif;
+
+  /* Sayfa bazlı değişkenler (ep=eşya/canavar/yükseltme, bio=biyolog, npc, cc=anasayfa, gm) */
+  --ep-bg:#ffffff; --ep-bg2:#f6f7fa; --ep-line:#e7e9ef; --ep-text:#0f1729; --ep-mute:#7b8494;
+  --ep-accent:#5b5bd6; --ep-accent-soft:rgba(91,91,214,.10); --ep-ok:#12a46b; --ep-bad:#dc3d4b; --ep-warn:#d98a0b;
+  --ep-shadow:0 1px 2px rgba(16,24,40,.05);
+  --bio-bg:#ffffff; --bio-bg2:#f6f7fa; --bio-bg3:#eef0f5; --bio-line:#e7e9ef; --bio-text:#0f1729; --bio-mute:#7b8494;
+  --bio-accent:#5b5bd6; --bio-accent-soft:rgba(91,91,214,.10); --bio-shadow:0 1px 2px rgba(16,24,40,.05);
+  --npc-surface:#ffffff; --npc-surface2:#f6f7fa; --npc-surface3:#eef0f5; --npc-border:#e7e9ef; --npc-border2:#d9dce5;
+  --npc-text:#0f1729; --npc-muted:#7b8494; --npc-accent:#5b5bd6; --npc-accent-bg:#eef0ff; --npc-accent-ring:rgba(91,91,214,.2);
+  --npc-shadow:0 1px 2px rgba(16,24,40,.05);
+}
+html body.panel-pro.saas.theme-dark{
+  --s-bg:#0b0c10; --s-card:#13151b; --s-card2:#171a21; --s-line:#23262f; --s-line2:#2e323d;
+  --s-tx:#a2a9b6; --s-strong:#f3f4f7; --s-mut:#767e8d;
+  --s-ac:#8b8bf5; --s-ac2:#a5a5f9; --s-ac-soft:#1d1f33; --s-ac-on:#0b0c10;
+  --s-ok:#3ecf8e; --s-warn:#f0b54a; --s-bad:#f2707c;
+  --s-side:#0e1015; --s-hov:#171a21;
+  --s-sh:none; --s-sh-lg:0 12px 32px rgba(0,0,0,.55);
+
+  --tblr-primary:#8b8bf5; --tblr-primary-rgb:139,139,245; --tblr-link-color:#a5a5f9; --tblr-link-hover-color:#c4c4fb;
+  --tblr-body-bg:#0b0c10; --tblr-body-color:#a2a9b6; --tblr-border-color:#23262f;
+
+  --ep-bg:#13151b; --ep-bg2:#171a21; --ep-line:#23262f; --ep-text:#f3f4f7; --ep-mute:#767e8d;
+  --ep-accent:#8b8bf5; --ep-accent-soft:rgba(139,139,245,.14); --ep-ok:#3ecf8e; --ep-bad:#f2707c; --ep-warn:#f0b54a;
+  --ep-shadow:none;
+  --bio-bg:#13151b; --bio-bg2:#171a21; --bio-bg3:#1c1f27; --bio-line:#23262f; --bio-text:#f3f4f7; --bio-mute:#767e8d;
+  --bio-accent:#8b8bf5; --bio-accent-soft:rgba(139,139,245,.14); --bio-shadow:none;
+  --npc-surface:#13151b; --npc-surface2:#171a21; --npc-surface3:#1c1f27; --npc-border:#23262f; --npc-border2:#2e323d;
+  --npc-text:#f3f4f7; --npc-muted:#767e8d; --npc-accent:#8b8bf5; --npc-accent-bg:rgba(139,139,245,.12); --npc-accent-ring:rgba(139,139,245,.28);
+  --npc-shadow:none;
+}
+html body.saas .cc{
+  --cc-ink:#0f1729; --cc-muted:#7b8494; --cc-line:#e7e9ef; --cc-card:#ffffff; --cc-soft:#f6f7fa; --cc-head:#fafafc;
+  --cc-accent:#5b5bd6; --cc-accent-soft:rgba(91,91,214,.10); --cc-ok:#12a46b; --cc-warn:#d98a0b; --cc-bad:#dc3d4b;
+  --cc-shadow:0 1px 2px rgba(16,24,40,.05);
+}
+html body.saas.theme-dark .cc{
+  --cc-ink:#f3f4f7; --cc-muted:#767e8d; --cc-line:#23262f; --cc-card:#13151b; --cc-soft:#171a21; --cc-head:#101218;
+  --cc-accent:#8b8bf5; --cc-accent-soft:rgba(139,139,245,.14); --cc-ok:#3ecf8e; --cc-warn:#f0b54a; --cc-bad:#f2707c;
+  --cc-shadow:none;
+}
+html body.saas .gm{
+  --gm-ink:#0f1729; --gm-muted:#7b8494; --gm-line:#e7e9ef; --gm-card:#ffffff; --gm-soft:#f6f7fa; --gm-soft2:#eef0f5;
+  --gm-head:#fafafc; --gm-accent:#5b5bd6; --gm-accent-soft:rgba(91,91,214,.10); --gm-shadow:0 1px 2px rgba(16,24,40,.05);
+}
+html body.saas.theme-dark .gm{
+  --gm-ink:#f3f4f7; --gm-muted:#767e8d; --gm-line:#23262f; --gm-card:#13151b; --gm-soft:#171a21; --gm-soft2:#1c1f27;
+  --gm-head:#101218; --gm-accent:#8b8bf5; --gm-accent-soft:rgba(139,139,245,.14); --gm-shadow:none;
+}
+
+/* ---------- 2) Zemin, tipografi ---------- */
+html body.panel-pro.saas{
+  font-family:"Inter","Segoe UI",system-ui,sans-serif!important; letter-spacing:0!important;
+  background:var(--s-bg)!important; background-image:none!important; color:var(--s-tx)!important;
+  outline:0!important; border-top:0!important; padding-left:var(--s-w); min-height:100vh;
+}
+html body.panel-pro.saas h1,html body.panel-pro.saas h2,html body.panel-pro.saas h3,
+html body.panel-pro.saas h4,html body.panel-pro.saas h5,html body.panel-pro.saas .card-title{color:var(--s-strong)}
+html body.panel-pro.saas a:not(.btn):not(.nav-link):not(.dropdown-item){color:var(--s-ac2)}
+html body.panel-pro.saas .text-muted,html body.panel-pro.saas .text-secondary{color:var(--s-mut)!important}
+html body.panel-pro.saas .text-dark{color:var(--s-strong)!important}
+html body.panel-pro.saas hr{border-color:var(--s-line)}
+html body.panel-pro.saas .page-body,html body.panel-pro.saas .content{background:transparent}
+
+/* Düzen sabitleme: body esnek kutusuna (d-flex) bağlı kalma; üst çubuk ve içerik alt alta, tam genişlikte */
+html body.panel-pro.saas{display:block!important;overflow-x:clip;max-width:100vw}
+html body.saas header.navbar{width:100%!important;display:flex!important;flex-wrap:nowrap}
+html body.saas>.content,html body.saas .content{width:100%;min-width:0;max-width:100%;display:flex;flex-direction:column}
+html body.saas .content>*{min-width:0}
+
+/* ---------- 3) Sol kenar menü (aynı HTML, sadece yerleşim) ---------- */
+html body.saas #navbar-menu{
+  position:fixed!important; left:0; top:0; bottom:0; width:var(--s-w); z-index:10100;
+  display:block!important; height:100vh!important; overflow-y:auto!important; overflow-x:hidden!important;
+  background:var(--s-side)!important; border-right:1px solid var(--s-line); padding:0 0 12px; scrollbar-width:thin;
+}
+html body.saas #navbar-menu .navbar{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;display:block!important;min-height:0}
+html body.saas #navbar-menu .navbar:after{display:none!important}
+html body.saas #navbar-menu .container-xl{max-width:none!important;padding:0 10px!important;display:block!important}
+html body.saas #navbar-menu .navbar-nav{flex-direction:column!important;width:100%;gap:1px;margin:0;padding:0}
+html body.saas #navbar-menu .nav-item{width:100%;position:relative!important}
+html body.saas #navbar-menu .nav-item:after,html body.saas #navbar-menu .nav-item.active:after{display:none!important}
+html body.saas #navbar-menu .nav-link{
+  display:flex!important;align-items:center;gap:11px;padding:9px 12px!important;border-radius:8px!important;
+  color:var(--s-tx)!important;font-weight:500!important;font-size:.9rem;transition:background .15s,color .15s;
+}
+html body.saas #navbar-menu .nav-link:hover,html body.saas #navbar-menu .nav-link:focus{background:var(--s-hov)!important;color:var(--s-strong)!important}
+html body.saas #navbar-menu .nav-item.active>.nav-link{background:var(--s-ac-soft)!important;color:var(--s-ac2)!important;font-weight:600!important}
+html body.saas #navbar-menu .nav-link-icon{margin:0!important;display:inline-flex!important;color:inherit;opacity:.85}
+html body.saas #navbar-menu .nav-link-icon .icon{width:19px;height:19px}
+html body.saas #navbar-menu .nav-link-title{flex:1}
+html body.saas #navbar-menu .dropdown-toggle:after{margin-left:auto!important;transition:transform .2s;opacity:.6}
+html body.saas #navbar-menu .dropdown-toggle.show:after{transform:rotate(180deg)}
+/* açılır alt menüler: yüzen kutu yerine menünün içinde akordeon */
+html body.saas #navbar-menu .dropdown-menu{
+  position:static!important;transform:none!important;inset:auto!important;float:none;width:auto!important;min-width:0!important;
+  margin:2px 0 6px 18px!important;padding:2px 0 2px 10px!important;border:0!important;border-left:1px solid var(--s-line)!important;
+  border-radius:0!important;box-shadow:none!important;background:transparent!important;
+}
+html body.saas #navbar-menu .dropdown-menu:not(.show){display:none!important}
+html body.saas #navbar-menu .dropdown-menu.show{display:block!important}
+html body.saas #navbar-menu .dropdown-menu .dropdown-menu{margin-left:6px!important}
+html body.saas #navbar-menu .dropdown-item{
+  display:flex;align-items:center;gap:9px;padding:6px 10px!important;border-radius:7px!important;color:var(--s-mut)!important;
+  font-size:.85rem;font-weight:500;white-space:normal;
+}
+html body.saas #navbar-menu .dropdown-item .nav-link-icon{display:none!important}
+html body.saas #navbar-menu .dropdown-item:hover,html body.saas #navbar-menu .dropdown-item:focus{background:var(--s-hov)!important;color:var(--s-strong)!important}
+html body.saas #navbar-menu .dropdown-item.active,html body.saas #navbar-menu .dropdown-item:active{background:var(--s-ac-soft)!important;color:var(--s-ac2)!important;font-weight:600}
+html body.saas #navbar-menu .dropdown-divider{border-color:var(--s-line)}
+/* marka */
+.saas-brand{display:flex;align-items:center;gap:10px;padding:16px 18px 12px;position:sticky;top:0;z-index:2;background:var(--s-side);text-decoration:none}
+.saas-logo{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font-weight:800;font-size:.9rem;background:var(--s-strong);color:var(--s-bg)}
+.saas-brand b{display:block;color:var(--s-strong);font-size:.95rem;line-height:1.1}
+.saas-brand small{display:block;color:var(--s-mut);font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;font-weight:600}
+
+/* ---------- 4) Üst çubuk ---------- */
+html body.saas header.navbar{
+  position:sticky!important;top:0;background:color-mix(in srgb,var(--s-bg) 88%,transparent)!important;backdrop-filter:blur(14px)!important;
+  border:0!important;border-bottom:1px solid var(--s-line)!important;box-shadow:none!important;min-height:58px;z-index:10050!important;
+}
+html body.saas header.navbar:after{display:none!important}
+html body.saas header.navbar .navbar-brand{display:none}
+html body.saas header.navbar .container-xl{max-width:none!important;padding:0 24px}
+html body.saas header.navbar .nav-link{color:var(--s-tx)!important}
+html body.saas header.navbar .nav-link:hover{background:var(--s-hov)!important}
+html body.saas header.navbar .dropdown-menu{border:1px solid var(--s-line)!important;background:var(--s-card)!important;border-radius:12px!important;box-shadow:var(--s-sh-lg)!important;color:var(--s-tx)}
+html body.saas .dropdown-item{color:var(--s-tx)}
+html body.saas .dropdown-item:hover{background:var(--s-hov);color:var(--s-strong)}
+html body.saas header.navbar .OyuncuAra{max-width:420px;gap:8px}
+
+/* İçerik kapsayıcıları: ortalanmak yerine kenar menüye yaslı, geniş ekranda 1680px ile sınırlı */
+html body.panel-pro.saas .content .container-xl,html body.panel-pro.saas .content .container,
+html body.panel-pro.saas .content .container-fluid{
+  max-width:1680px!important;margin-left:0!important;margin-right:auto!important;padding-left:28px!important;padding-right:28px!important;
+}
+@media (max-width:767.98px){html body.panel-pro.saas .content .container-xl,html body.panel-pro.saas .content .container{padding-left:14px!important;padding-right:14px!important}}
+
+/* ---------- 5) Sayfa başlığı, kartlar ---------- */
+html body.panel-pro.saas .page-pretitle{color:var(--s-ac)!important;letter-spacing:.08em!important;font-weight:700!important;font-size:.72rem!important}
+html body.panel-pro.saas .page-title{color:var(--s-strong)!important;font-weight:700!important;font-size:1.55rem!important;letter-spacing:-.02em!important}
+html body.panel-pro.saas .breadcrumb-item,html body.panel-pro.saas .breadcrumb-item a{color:var(--s-mut)}
+html body.panel-pro.saas .breadcrumb-item.active a{color:var(--s-strong)}
+html body.panel-pro.saas .card,html body.panel-pro.saas .ek-card,html body.panel-pro.saas .md-card,html body.panel-pro.saas .sk-card,
+html body.panel-pro.saas .bas-card,html body.panel-pro.saas .pe-card,html body.panel-pro.saas .ep-card,html body.panel-pro.saas .cc-card,
+html body.panel-pro.saas .gm-card,html body.panel-pro.saas .npc-bas-card,html body.panel-pro.saas .ye-card{
+  background:var(--s-card)!important;border:1px solid var(--s-line)!important;border-radius:12px!important;box-shadow:var(--s-sh)!important;color:var(--s-tx);
+}
+html body.panel-pro.saas .card-header,html body.panel-pro.saas .ek-head,html body.panel-pro.saas .md-head,html body.panel-pro.saas .cc-head{
+  background:transparent!important;border-bottom:1px solid var(--s-line)!important;color:var(--s-strong)}
+html body.panel-pro.saas .card-footer,html body.panel-pro.saas .cc-foot{background:var(--s-card2)!important;border-top:1px solid var(--s-line)!important}
+html body.panel-pro.saas .cc-kpi{background:var(--s-card)!important;border:1px solid var(--s-line)!important;border-left-width:1px!important;border-radius:12px!important;box-shadow:var(--s-sh)!important}
+html body.panel-pro.saas .card-title,html body.panel-pro.saas .cc-head h3{color:var(--s-strong)}
+
+/* Anasayfa "Sunucu yönetimi" toplu işlem butonları: daha büyük ve rahat tıklanır */
+html body.panel-pro.saas .cc-actions{gap:.6rem}
+html body.panel-pro.saas .cc-actions .btn,html body.panel-pro.saas .cc-foot .btn{
+  padding:.6rem 1.25rem!important;font-size:.95rem!important;line-height:1.2!important;min-height:42px;border-radius:10px!important}
+html body.panel-pro.saas .cc-foot{gap:.65rem}
+
+/* ---------- 6) Butonlar, formlar ---------- */
+html body.panel-pro.saas .btn{border-radius:8px!important;font-weight:600!important}
+html body.panel-pro.saas .btn-primary{background:var(--s-ac)!important;border-color:var(--s-ac)!important;color:var(--s-ac-on)!important;box-shadow:0 1px 2px rgba(20,20,60,.2)!important}
+html body.panel-pro.saas .btn-primary:hover{filter:brightness(1.08);background:var(--s-ac)!important;border-color:var(--s-ac)!important;color:var(--s-ac-on)!important}
+html body.panel-pro.saas .btn-outline-secondary,html body.panel-pro.saas .btn-white,html body.panel-pro.saas .btn-ghost-secondary,html body.panel-pro.saas .ep-btn-ghost{
+  background:var(--s-card)!important;color:var(--s-tx)!important;border:1px solid var(--s-line2)!important;box-shadow:none!important}
+html body.panel-pro.saas .btn-outline-secondary:hover,html body.panel-pro.saas .ep-btn-ghost:hover{border-color:var(--s-ac)!important;color:var(--s-ac)!important}
+html body.panel-pro.saas .form-control,html body.panel-pro.saas .form-select,html body.panel-pro.saas .select2-selection,
+html body.panel-pro.saas textarea,html body.panel-pro.saas .input-group-text{
+  background-color:var(--s-card)!important;color:var(--s-strong)!important;border:1px solid var(--s-line2)!important;border-radius:8px!important}
+html body.panel-pro.saas .form-control::placeholder{color:var(--s-mut)}
+html body.panel-pro.saas .form-control:focus,html body.panel-pro.saas .form-select:focus{border-color:var(--s-ac)!important;box-shadow:0 0 0 3px var(--s-ac-soft)!important}
+html body.panel-pro.saas .form-label{color:var(--s-tx);font-weight:600}
+html body.panel-pro.saas .form-check-input:checked{background-color:var(--s-ac);border-color:var(--s-ac)}
+
+/* ---------- 7) Tablolar ---------- */
+html body.panel-pro.saas .table{--tblr-table-bg:transparent;color:var(--s-tx);border-color:var(--s-line)}
+html body.panel-pro.saas .table thead th{background:var(--s-card2)!important;color:var(--s-mut)!important;text-transform:none!important;letter-spacing:0!important;font-size:.78rem!important;font-weight:600!important;border-bottom:1px solid var(--s-line)!important;padding-top:.8rem;padding-bottom:.8rem}
+html body.panel-pro.saas .table td,html body.panel-pro.saas .table th{border-color:var(--s-line)!important}
+html body.panel-pro.saas .table tbody tr{background:transparent!important}
+html body.panel-pro.saas .table tbody tr:hover{background:var(--s-hov)!important}
+html body.panel-pro.saas .table tbody td{color:var(--s-tx);padding-top:.75rem;padding-bottom:.75rem}
+html body.panel-pro.saas .table-striped>tbody>tr:nth-of-type(odd)>*{--tblr-table-accent-bg:transparent;background:transparent}
+html body.panel-pro.saas .dataTables_wrapper .dataTables_filter input,html body.panel-pro.saas .dataTables_wrapper .dataTables_length select{background:var(--s-card);color:var(--s-strong);border:1px solid var(--s-line2);border-radius:8px}
+html body.panel-pro.saas .page-link{background:var(--s-card);border-color:var(--s-line);color:var(--s-tx)}
+html body.panel-pro.saas .page-item.active .page-link{background:var(--s-ac);border-color:var(--s-ac);color:var(--s-ac-on)}
+
+/* ---------- 8) Sekmeler, rozetler, modal, uyarı ---------- */
+html body.panel-pro.saas .nav-tabs{border-bottom:1px solid var(--s-line)}
+html body.panel-pro.saas .nav-tabs .nav-link{color:var(--s-mut);border:0;border-bottom:2px solid transparent;font-weight:500}
+html body.panel-pro.saas .nav-tabs .nav-link:hover{color:var(--s-strong)}
+html body.panel-pro.saas .nav-tabs .nav-link.active{color:var(--s-ac)!important;background:transparent!important;box-shadow:none!important;border-bottom-color:var(--s-ac)!important;font-weight:700!important}
+html body.panel-pro.saas .badge{border-radius:999px!important;font-weight:700!important}
+html body.panel-pro.saas .modal-content{background:var(--s-card)!important;color:var(--s-tx);border:1px solid var(--s-line)!important;border-radius:14px!important;box-shadow:var(--s-sh-lg)!important}
+html body.panel-pro.saas .modal-header,html body.panel-pro.saas .modal-footer{border-color:var(--s-line)!important}
+html body.panel-pro.saas .modal-title{color:var(--s-strong)}
+html body.panel-pro.saas .btn-close{filter:none}
+html body.panel-pro.saas.theme-dark .btn-close{filter:invert(1)}
+html body.panel-pro.saas .list-group-item{background:var(--s-card);border-color:var(--s-line);color:var(--s-tx)}
+html body.panel-pro.saas .alert{border-radius:10px}
+html body.panel-pro.saas .select2-dropdown{background:var(--s-card);border-color:var(--s-line2);color:var(--s-tx)}
+html body.panel-pro.saas .footer{background:transparent;color:var(--s-mut)}
+html body.panel-pro.saas .footer a{color:var(--s-mut)}
+
+/* "Nasıl Kullanılır?" şeridi — işlev aynı, sadece renk uyumu */
+html body.saas .nk-box{background:var(--s-ac-soft)!important;border:1px solid color-mix(in srgb,var(--s-ac) 25%,transparent)!important;border-left:4px solid var(--s-ac)!important;color:var(--s-tx)!important;border-radius:12px!important}
+html body.saas .nk-head .nk-ic{background:var(--s-ac)!important;color:var(--s-ac-on)!important}
+html body.saas .nk-head .nk-s{color:var(--s-mut)!important}
+html body.saas .nk-body .nk-ip{background:color-mix(in srgb,var(--s-ac) 12%,transparent)!important}
+
+/* ---------- 8b) Koyu mod sağlamlaştırma: Tabler'ın açık renkli bileşenleri ---------- */
+html body.panel-pro.saas.theme-dark{color-scheme:dark}
+html body.panel-pro.saas.theme-dark header.navbar{background:color-mix(in srgb,var(--s-bg) 88%,transparent)!important;border-bottom:1px solid var(--s-line)!important}
+html body.panel-pro.saas.theme-dark .navbar:after{display:none!important}
+html body.panel-pro.saas.theme-dark #navbar-menu .navbar{background:transparent!important;border:0!important}
+html body.panel-pro.saas.theme-dark .bg-white,html body.panel-pro.saas.theme-dark .bg-light,html body.panel-pro.saas.theme-dark .bg-body,
+html body.panel-pro.saas.theme-dark .btn-light,html body.panel-pro.saas.theme-dark .btn-white,html body.panel-pro.saas.theme-dark .table-light,
+html body.panel-pro.saas.theme-dark .accordion-item,html body.panel-pro.saas.theme-dark .accordion-button{background:var(--s-card)!important;color:var(--s-tx)!important;border-color:var(--s-line)!important}
+html body.panel-pro.saas.theme-dark .bg-light{background:var(--s-card2)!important}
+html body.panel-pro.saas.theme-dark .text-body,html body.panel-pro.saas.theme-dark .card-body,html body.panel-pro.saas.theme-dark .modal-body,
+html body.panel-pro.saas.theme-dark label,html body.panel-pro.saas.theme-dark .form-check-label,html body.panel-pro.saas.theme-dark .small{color:var(--s-tx)}
+html body.panel-pro.saas.theme-dark code,html body.panel-pro.saas.theme-dark kbd{background:var(--s-card2);color:var(--s-strong)}
+html body.panel-pro.saas.theme-dark pre{background:var(--s-card2);color:var(--s-tx);border:1px solid var(--s-line)}
+html body.panel-pro.saas.theme-dark .form-control:disabled,html body.panel-pro.saas.theme-dark .form-control[readonly],
+html body.panel-pro.saas.theme-dark .form-select:disabled{background:var(--s-card2)!important;color:var(--s-mut)!important;opacity:1}
+html body.panel-pro.saas.theme-dark .form-control:-webkit-autofill{-webkit-box-shadow:0 0 0 40px var(--s-card) inset!important;-webkit-text-fill-color:var(--s-strong)!important}
+html body.panel-pro.saas.theme-dark .select2-container--default .select2-selection--single .select2-selection__rendered,
+html body.panel-pro.saas.theme-dark .select2-container--default .select2-selection--multiple .select2-selection__choice{color:var(--s-strong);background:var(--s-card2)}
+html body.panel-pro.saas.theme-dark .select2-search__field{background:var(--s-card)!important;color:var(--s-strong)!important}
+html body.panel-pro.saas.theme-dark .select2-results__option{color:var(--s-tx)}
+html body.panel-pro.saas.theme-dark .select2-results__option--highlighted{background:var(--s-ac-soft)!important;color:var(--s-ac2)!important}
+html body.panel-pro.saas.theme-dark .choices__inner,html body.panel-pro.saas.theme-dark .choices__list--dropdown{background:var(--s-card)!important;color:var(--s-strong);border-color:var(--s-line2)!important}
+html body.panel-pro.saas.theme-dark .choices__input{background:transparent!important;color:var(--s-strong)}
+html body.panel-pro.saas.theme-dark .dataTables_wrapper,html body.panel-pro.saas.theme-dark .dataTables_info,
+html body.panel-pro.saas.theme-dark .dataTables_length,html body.panel-pro.saas.theme-dark .dataTables_filter{color:var(--s-mut)}
+html body.panel-pro.saas.theme-dark table.dataTable tbody tr,html body.panel-pro.saas.theme-dark table.dataTable tbody td{background:transparent!important;color:var(--s-tx)}
+html body.panel-pro.saas.theme-dark .page-item.disabled .page-link{background:var(--s-card2);color:var(--s-mut)}
+html body.panel-pro.saas.theme-dark .list-group-item-action:hover{background:var(--s-hov);color:var(--s-strong)}
+html body.panel-pro.saas.theme-dark .dropdown-menu{background:var(--s-card);border:1px solid var(--s-line);color:var(--s-tx)}
+html body.panel-pro.saas.theme-dark .swal2-popup{background:var(--s-card);color:var(--s-tx)}
+html body.panel-pro.saas.theme-dark .swal2-title,html body.panel-pro.saas.theme-dark .swal2-html-container{color:var(--s-strong)}
+html body.panel-pro.saas.theme-dark .cke_chrome{border-color:var(--s-line)}
+html body.panel-pro.saas.theme-dark .progress{background:var(--s-line)}
+html body.panel-pro.saas.theme-dark .nav-link{color:var(--s-tx)}
+html body.panel-pro.saas.theme-dark .alert{background:var(--s-card2);color:var(--s-tx);border-color:var(--s-line)}
+html body.panel-pro.saas.theme-dark .site_loading{background:var(--s-bg)}
+
+/* ---------- 9) Duyarlı: mobilde menü çekmece olur ---------- */
+@media (max-width:767.98px){
+  html body.panel-pro.saas{padding-left:0}
+  html body.saas #navbar-menu{display:none!important;width:290px;box-shadow:var(--s-sh-lg)}
+  html body.saas #navbar-menu.show,html body.saas #navbar-menu.collapsing{display:block!important;height:100vh!important;transition:none!important}
+  html body.saas header.navbar .container-xl{padding:0 12px}
+}
+@media print{html body.panel-pro.saas{padding-left:0}html body.saas #navbar-menu{display:none!important}}
+
+.saas-logo-img{max-height:36px;max-width:150px;width:auto;height:auto;object-fit:contain;display:block}
+.saas-brand .saas-logo-img+span small{margin-top:0}
+
+/* yan menü açılır alt menü: ekranı aşarsa ince dikey kaydırma */
+html body.saas #navbar-menu .nav-item > .dropdown-menu{
+  max-height:calc(100vh - 20px)!important;overflow-y:auto!important;overflow-x:hidden!important;
+  scrollbar-width:thin;scrollbar-color:rgba(14,116,144,.45) transparent;
+}
+html body.saas #navbar-menu .nav-item > .dropdown-menu::-webkit-scrollbar{width:6px}
+html body.saas #navbar-menu .nav-item > .dropdown-menu::-webkit-scrollbar-track{background:transparent}
+html body.saas #navbar-menu .nav-item > .dropdown-menu::-webkit-scrollbar-thumb{background:rgba(14,116,144,.45);border-radius:6px}
+html body.saas #navbar-menu .nav-item > .dropdown-menu::-webkit-scrollbar-thumb:hover{background:rgba(14,116,144,.75)}

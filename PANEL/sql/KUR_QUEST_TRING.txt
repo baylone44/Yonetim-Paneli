@@ -1,0 +1,24 @@
+70058 Isinlanma Yuzugu — tring.lua (quest adi: servis)
+=======================================================
+
+Dosya adi: tring.lua
+Quest adi: servis   (quest servis begin … when 70058.use)
+
+1) Panel: IsinlanmaYuzugu
+   - "Orijinal tring menusunu yukle" (Sehirler / Orman / Orumcek / Surgen / Diger)
+   - Istersen kategori/harita duzenle, aktif-pasif
+   - "tring.lua Indir"
+
+2) FreeBSD'ye kopyala:
+   cp tring.lua /usr/main/srv1/share/locale/germany/quest/pre_qc/tring.lua
+   cp tring.lua /usr/main/srv1/share/locale/germany/quest/collection/item/tring.lua
+   cd /usr/main/srv1/share/locale/germany/quest
+   ./qc pre_qc/tring.lua
+
+   veya: sh FREEBSD_TRING.sh /tmp/tring.lua
+
+3) Oyunda: /reload q  →  70058 yuzugu kullan
+
+Opsiyonel (Siberdizayn "yenile" benzeri, rebootsuz qc):
+   TRING_DB_* env ile panel_tring_sync.py calistir
+   (DB'den quest servis biciminde tring.lua uretir + ./qc)

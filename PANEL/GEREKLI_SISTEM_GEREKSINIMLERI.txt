@@ -1,0 +1,66 @@
+MEKAN2 PANEL — GEREKLİ SİSTEM GEREKSİNİMLERİ (TEK PAKETLİ KURULUM)
+====================================================================
+Kurulumdan önce aşağıdaki maddelerin hazır olduğundan emin olun. Anlamadığınız bir madde varsa
+hosting veya VDS firmanızın destek hattına bu metni göstermeniz yeterlidir.
+
+KURULUM ÖZETİ (3 ADIM)
+----------------------
+  1) Panel ZIP'ini web hostingin ana dizinine (public_html) açın.
+  2) mekan2_vds_hepsi.tar.gz paketini hazır tutun (aynı klasöre FTP ile koyabilirsiniz ya da kurulum ekranından seçersiniz).
+  3) Tarayıcıdan  ALAN-ADINIZ/install.php  adresini açın; 3 bölümü doldurup "Kurulumu Başlat"a basın:
+       Bölüm 1 — Site Veritabanı   : veritabanı adı, kullanıcı adı, şifre
+       Bölüm 2 — Oyun Sunucusu     : VDS IP adresi, SSH root şifresi, mekan2_vds_hepsi.tar.gz paketi
+       Bölüm 3 — Yönetici Hesabı   : panel kullanıcı adı ve şifresi
+  Paketi seçmezseniz yalnızca mevcut VDS'e Kontrol API + CONFIG IP güncellemesi yapılır.
+
+1) WEB HOSTING (PANELİN KURULACAĞI YER)
+---------------------------------------
+  * PHP 7.4 veya PHP 8.1 ve üzeri (hosting panelinde "PHP Sürümü Seç" bölümünden seçilir)
+  * MySQL 5.7+ / MariaDB 10.3+ ve içinde BOŞ bir veritabanı + o veritabanında tüm yetkileri olan kullanıcı
+  * PHP eklentileri açık olmalı: mysqli, curl, zip (ayrıca mbstring, json, openssl)
+  * writable/ klasörüne yazma izni (klasör izni 775); kurulum paketi ve günlük buraya yazılır
+  * Hosting diskinde paket boyutu (yaklaşık 400 MB) kadar boş alan (paket kurulum bitince silinir)
+  * Paylaşımlı hostinglerin 32/64 MB PHP yükleme limiti sorun DEĞİLDİR: paket 5 MB'lık parçalarla yüklenir
+  * Panel sitenin ana dizinine açılmalıdır (alt klasöre de kurulabilir)
+  Bu maddeler kurulum ekranının üstündeki "Gerekli Sistem Gereksinimleri" kartında otomatik test edilir
+  (yeşil "Hazır" / kırmızı "Eksik" rozeti).
+
+2) OYUN VDS (FREEBSD)
+---------------------
+  * İşletim sistemi: FreeBSD 14.x (amd64 veya i386) önerilir. 13.x ve eski sürümlerin paket depoları kapatıldığı için
+    python3/MariaDB internetten kurulamayabilir.
+  * En az 4 GB RAM (önerilen 8 GB), 2+ vCPU ve en az 2,5 GB boş disk (paketin açılması için)
+  * SSH root erişimi (root şifresiyle giriş açık olmalı) — VDS boş da olabilir, dolu da
+  * VDS'in internete çıkabilmesi (pkg ile python3 ve mariadb1011-server kurulur)
+  * amd64 VDS'te 32 bit destek (lib32) gerekir; yoksa kurulum betiği otomatik indirip kurar
+  * Güvenlik duvarında şu portlar hosting'e açık olmalı:
+       22/tcp    SSH (kurulum için)
+       8080/tcp  Panel Kontrol API / HTTP tüneli (panel VDS ile bu porttan konuşur)
+       3306/tcp  Oyun veritabanı (panel oyun verisini okur)
+       Oyuncular için: 11002 (auth), 12002/12102/12202/12302 (kanallar), 13099 (game99)
+    Kurulum ekranı bu portları canlı test eder; kapalıysa hangi portların açılacağını Türkçe uyarı kartıyla gösterir.
+
+3) VDS ÜZERİNDE KURULUM NELER YAPAR? (mekan2_vds_hepsi.tar.gz)
+--------------------------------------------------------------
+  Paketin içi: temiz /usr/game, temiz SQL dökümü (account, player, common, log), 32 bit oyun kütüphaneleri,
+  güncel Kontrol API (freebsd_control_api.py, panel_files.py ...) ve 8080 tünel servisi, saf /bin/sh kurulum betiği.
+  Betik (bash gerektirmez) sırasıyla: pkg bootstrap -> python3 + mariadb1011-server (yoksa) -> 32 bit kütüphaneler
+  (/usr/lib32 + ldconfig -32) -> mevcut /usr/game ve veritabanını /root/mekan2_yedek_TARIH klasörüne YEDEKLER (silmez)
+  -> oyunu kurar -> temiz SQL'i yükler -> oyun MySQL kullanıcısına GRANT ALL PRIVILEGES verir -> CONFIG dosyalarındaki
+  BIND_IP / PUBLIC_IP / PROXY_IP ve eski IP'leri yeni VDS IP'siyle değiştirir -> Kontrol API + 8080 tünelini kurar ->
+  oyun kanallarını başlatır. Kurulum VDS'te arka planda (nohup + durum dosyası) çalışır; ekranda canlı ilerleme çubuğu
+  görürsünüz. Tarayıcıyı kapatsanız bile VDS kurulumu devam eder.
+
+4) SORUN ÇIKARSA
+----------------
+  * Kurulum ekranının altındaki "Kurulum Günlüğünü İndir" düğmesi tüm adımların saatli kaydını verir.
+  * Hata sonrası "Tekrar dene" düğmesi kaldığı yerden devam eder (paket yüklemesi de kaldığı parçadan sürer).
+  * VDS'teki kayıtlar: /root/mekan2_kurulum/kurulum.log ve /root/mekan2_kurulum/nohup.out
+  * Eski oyun dosyalarınız ve veritabanınız: /root/mekan2_yedek_TARIH/
+  * Kurulum bitince panel kendini kilitler (writable/install.lock). Yeniden açmak: Ayarlar > Taşıma.
+
+GÜVENLİK
+--------
+  * Kurulum ekranı kurulum bitene kadar herkese açıktır; ZIP'i açtıktan sonra kurulumu hemen yapın.
+  * Kurulumdan sonra VDS'te SSH root şifresini değiştirmeniz ve 3306 portunu yalnızca hosting IP'sine açmanız önerilir.
+  * SSH root şifresi hiçbir yere kaydedilmez; günlük dosyasına şifre/token yazılmaz.

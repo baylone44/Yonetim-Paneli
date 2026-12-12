@@ -1,0 +1,74 @@
+-- Silverius yonetim tablolari (player DB)
+CREATE TABLE IF NOT EXISTS `panel_ban_ip` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  `ip` VARCHAR(64) NOT NULL,
+  `reason` VARCHAR(255) NOT NULL DEFAULT '',
+  `admin` VARCHAR(64) NOT NULL DEFAULT '',
+  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY `uq_ip` (`ip`)
+) ENGINE=InnoDB DEFAULT CHARSET=latin5 COLLATE=latin5_turkish_ci;
+
+CREATE TABLE IF NOT EXISTS `panel_ban_hwid` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  `hwid` VARCHAR(128) NOT NULL,
+  `reason` VARCHAR(255) NOT NULL DEFAULT '',
+  `admin` VARCHAR(64) NOT NULL DEFAULT '',
+  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY `uq_hwid` (`hwid`)
+) ENGINE=InnoDB DEFAULT CHARSET=latin5 COLLATE=latin5_turkish_ci;
+
+CREATE TABLE IF NOT EXISTS `panel_ban_extra` (
+  `account_id` INT UNSIGNED NOT NULL PRIMARY KEY,
+  `login` VARCHAR(64) NOT NULL DEFAULT '',
+  `chat_ban` TINYINT(1) NOT NULL DEFAULT 0,
+  `chat_ban_until` DATETIME NULL,
+  `trade_ban` TINYINT(1) NOT NULL DEFAULT 0,
+  `trade_ban_until` DATETIME NULL,
+  `reason` VARCHAR(255) NOT NULL DEFAULT '',
+  `admin` VARCHAR(64) NOT NULL DEFAULT '',
+  `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=latin5 COLLATE=latin5_turkish_ci;
+
+CREATE TABLE IF NOT EXISTS `panel_char_trash` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  `player_id` INT UNSIGNED NOT NULL,
+  `account_id` INT UNSIGNED NOT NULL DEFAULT 0,
+  `name` VARCHAR(64) NOT NULL,
+  `row_json` MEDIUMTEXT NOT NULL,
+  `admin` VARCHAR(64) NOT NULL DEFAULT '',
+  `deleted_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  KEY `idx_name` (`name`),
+  KEY `idx_player` (`player_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=latin5 COLLATE=latin5_turkish_ci;
+
+CREATE TABLE IF NOT EXISTS `panel_reload_flag` (
+  `id` INT UNSIGNED NOT NULL PRIMARY KEY DEFAULT 1,
+  `reload_drop` TINYINT(1) NOT NULL DEFAULT 0,
+  `reload_proto` TINYINT(1) NOT NULL DEFAULT 0,
+  `reload_duyuru` TINYINT(1) NOT NULL DEFAULT 0,
+  `reload_bakim` TINYINT(1) NOT NULL DEFAULT 0
+) ENGINE=InnoDB DEFAULT CHARSET=latin5 COLLATE=latin5_turkish_ci;
+
+INSERT INTO `panel_reload_flag` (`id`, `reload_drop`, `reload_proto`) VALUES (1, 0, 0)
+ON DUPLICATE KEY UPDATE `id`=`id`;
+
+CREATE TABLE IF NOT EXISTS `panel_duyuru` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  `mesaj` VARCHAR(255) NOT NULL,
+  `tekrar_sn` INT UNSIGNED NOT NULL DEFAULT 0,
+  `aktif` TINYINT(1) NOT NULL DEFAULT 1,
+  `admin` VARCHAR(64) NOT NULL DEFAULT '',
+  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  KEY `idx_aktif` (`aktif`)
+) ENGINE=InnoDB DEFAULT CHARSET=latin5 COLLATE=latin5_turkish_ci;
+
+CREATE TABLE IF NOT EXISTS `panel_bakim` (
+  `id` INT UNSIGNED NOT NULL PRIMARY KEY DEFAULT 1,
+  `aktif` TINYINT(1) NOT NULL DEFAULT 0,
+  `mesaj` VARCHAR(255) NOT NULL DEFAULT 'Sunucu bakimda',
+  `admin` VARCHAR(64) NOT NULL DEFAULT '',
+  `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=latin5 COLLATE=latin5_turkish_ci;
+
+INSERT INTO `panel_bakim` (`id`, `aktif`, `mesaj`) VALUES (1, 0, 'Sunucu bakimda')
+ON DUPLICATE KEY UPDATE `id`=`id`;

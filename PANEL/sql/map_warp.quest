@@ -1,0 +1,103 @@
+quest map_warp begin
+  state start begin
+    when 9012.chat."Seyahat etmek istiyorum." begin
+      say_title("Isinlayici:")
+      say("Nereye isinlanmak istiyorsun?")
+      local main_set = select("Evet", "Hayir")
+      if main_set == 2 then return end
+      if pc.get_level() < 10 then
+        say("Seviye 10 gerekli.")
+        return
+      end
+      local level = pc.get_level()
+      local cost = math.floor(level / 5) * 1000
+      if cost < 1000 then cost = 1000 end
+      say_reward(string.format("Ucret: %s Yang.", cost))
+      local s = select("Koyler", "Kapat")
+      if s == 1 then
+        say("Birini sec")
+        local ss = select("K.Bayrak 1.Koy", "K.Bayrak 2.Koy", "S.Bayrak 1.Koy", "S.Bayrak 2.Koy", "M.Bayrak 1.Koy", "M.Bayrak 2.Koy", "Vazgec")
+      if ss == 1 then
+        if pc.get_level() < 1 then say("Min seviye 1") return end
+        if pc.get_gold() < cost then say("Yetersiz yang") return end
+        pc.changegold(-cost)
+        local e = pc.get_empire()
+        local wx, wy = 469300, 964200
+        if e == 2 then wx, wy = 469300, 964200 end
+        if e == 3 then wx, wy = 469300, 964200 end
+        say("Dikkat! Simdi isinlanacaksin.")
+        wait()
+        if pc.is_dead() == false then pc.warp(wx, wy) end
+        return
+      end
+      if ss == 2 then
+        if pc.get_level() < 1 then say("Min seviye 1") return end
+        if pc.get_gold() < cost then say("Yetersiz yang") return end
+        pc.changegold(-cost)
+        local e = pc.get_empire()
+        local wx, wy = 360800, 877600
+        if e == 2 then wx, wy = 360800, 877600 end
+        if e == 3 then wx, wy = 360800, 877600 end
+        say("Dikkat! Simdi isinlanacaksin.")
+        wait()
+        if pc.is_dead() == false then pc.warp(wx, wy) end
+        return
+      end
+      if ss == 3 then
+        if pc.get_level() < 1 then say("Min seviye 1") return end
+        if pc.get_gold() < cost then say("Yetersiz yang") return end
+        pc.changegold(-cost)
+        local e = pc.get_empire()
+        local wx, wy = 55700, 157900
+        if e == 2 then wx, wy = 55700, 157900 end
+        if e == 3 then wx, wy = 55700, 157900 end
+        say("Dikkat! Simdi isinlanacaksin.")
+        wait()
+        if pc.is_dead() == false then pc.warp(wx, wy) end
+        return
+      end
+      if ss == 4 then
+        if pc.get_level() < 1 then say("Min seviye 1") return end
+        if pc.get_gold() < cost then say("Yetersiz yang") return end
+        pc.changegold(-cost)
+        local e = pc.get_empire()
+        local wx, wy = 138500, 234900
+        if e == 2 then wx, wy = 138500, 234900 end
+        if e == 3 then wx, wy = 138500, 234900 end
+        say("Dikkat! Simdi isinlanacaksin.")
+        wait()
+        if pc.is_dead() == false then pc.warp(wx, wy) end
+        return
+      end
+      if ss == 5 then
+        if pc.get_level() < 1 then say("Min seviye 1") return end
+        if pc.get_gold() < cost then say("Yetersiz yang") return end
+        pc.changegold(-cost)
+        local e = pc.get_empire()
+        local wx, wy = 969600, 278400
+        if e == 2 then wx, wy = 969600, 278400 end
+        if e == 3 then wx, wy = 969600, 278400 end
+        say("Dikkat! Simdi isinlanacaksin.")
+        wait()
+        if pc.is_dead() == false then pc.warp(wx, wy) end
+        return
+      end
+      if ss == 6 then
+        if pc.get_level() < 1 then say("Min seviye 1") return end
+        if pc.get_gold() < cost then say("Yetersiz yang") return end
+        pc.changegold(-cost)
+        local e = pc.get_empire()
+        local wx, wy = 873100, 242600
+        if e == 2 then wx, wy = 873100, 242600 end
+        if e == 3 then wx, wy = 873100, 242600 end
+        say("Dikkat! Simdi isinlanacaksin.")
+        wait()
+        if pc.is_dead() == false then pc.warp(wx, wy) end
+        return
+      end
+        return
+      end
+      if s == 2 then return end
+    end
+  end
+end
